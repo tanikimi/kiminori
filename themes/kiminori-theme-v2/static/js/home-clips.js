@@ -15,14 +15,11 @@
     const clamp = (value, min, max) => Math.min(Math.max(value, min), max);
 
     document.querySelectorAll("[data-clip-stage]").forEach((stage) => {
-        const track = stage.querySelector("[data-clip-track]");
-        if (!track) return;
-
         // 旧実装の複製が残っている場合は取り除く
         stage.querySelectorAll("[data-clip-clone]").forEach((clone) => clone.remove());
 
         const cardsInDom = () =>
-            [...track.children].filter(
+            [...stage.children].filter(
                 (el) => el.nodeType === Node.ELEMENT_NODE && !el.hasAttribute("data-clip-clone"),
             );
 
@@ -61,7 +58,7 @@
             order = cards;
 
             const cardWidth = cards.reduce((width, card) => Math.max(width, card.offsetWidth), 0) || 256;
-            const gapValue = parseFloat(getComputedStyle(track).getPropertyValue("--clip-gap"));
+            const gapValue = parseFloat(getComputedStyle(stage).getPropertyValue("--clip-gap"));
             const gap = Number.isFinite(gapValue) ? gapValue : 16;
             const pitch = cardWidth + gap;
             const count = cards.length;
@@ -70,25 +67,22 @@
             const loopLength = rowLength * 2;
 
             const maxHeight = cards.reduce((height, card) => Math.max(height, card.offsetHeight), 0);
-            const rowGapValue = parseFloat(getComputedStyle(track).getPropertyValue("--clip-row-gap"));
+            const rowGapValue = parseFloat(getComputedStyle(stage).getPropertyValue("--clip-row-gap"));
             const rowGap = Number.isFinite(rowGapValue) ? rowGapValue : 40;
 
-            if (maxHeight > 0) {
-                track.style.setProperty("--clip-card-height", `${maxHeight}px`);
-            }
-
             const stageWidth = stage.clientWidth;
-            const trackWidth = track.getBoundingClientRect().width;
-            if (!stageWidth || !trackWidth) return;
+            const stageHeight = stage.clientHeight;
+            if (!stageWidth || !stageHeight) return;
 
-            const centerX = trackWidth / 2;
-            const topLaneCenterY = maxHeight / 2;
-            const bottomLaneCenterY = maxHeight + rowGap + maxHeight / 2;
+            // 2段分のコンテンツをステージの中央に置く
+            const contentHeight = maxHeight * 2 + rowGap;
+            const offsetY = (stageHeight - contentHeight) / 2;
+            const centerX = stageWidth / 2;
+            const topLaneCenterY = offsetY + maxHeight / 2;
+            const bottomLaneCenterY = offsetY + maxHeight + rowGap + maxHeight / 2;
 
             // 折り返し位置は必ずカード全体がステージの外に出るようにする
-            let exitX = -(cardWidth + OFFSCREEN_MARGIN);
-            const centeredExitX = -(rowLength - stageWidth) / 2;
-            if (centeredExitX < exitX) exitX = centeredExitX;
+            const exitX = Math.min(-(cardWidth + OFFSCREEN_MARGIN), stageWidth - rowLength);
             const enterX = exitX + rowLength;
 
             metrics = {
@@ -208,7 +202,7 @@
         // 掴んだカードが上段なら左へ、下段なら右へ流す
         const chooseLane = (event) => {
             const card = event.target.closest("a");
-            if (card && track.contains(card)) {
+            if (card && stage.contains(card)) {
                 if (card.dataset.clipLane === "top") return -1;
                 if (card.dataset.clipLane === "bottom") return 1;
             }
@@ -395,7 +389,7 @@
             render();
         };
 
-        new MutationObserver(syncCards).observe(track, { childList: true });
+        new MutationObserver(syncCards).observe(stage, { childList: true });
 
         reducedMotion.addEventListener?.("change", () => {
             if (reducedMotion.matches) {

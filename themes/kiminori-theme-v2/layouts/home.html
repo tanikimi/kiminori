@@ -17,25 +17,50 @@
             </p>
             <p class="mt-4">
                 I enjoy various hobbies such as
-                <a class="-mr-0.5 ml-0.5 whitespace-nowrap text-black">
-                    <img
-                        src="icon/gourmet.svg"
-                        class="-mt-0.5 inline-block size-4"
-                    />
-                    <span class="underline">gourmet food</span>
+                <a
+                    class="-mr-0.5 ml-0.5 whitespace-nowrap text-black group cursor-pointer"
+                >
+                    <svg
+                        class="-mt-0.5 inline-block size-4 fill-yellow-400"
+                        xmlns="http://www.w3.org/2000/svg"
+                        viewBox="0 0 24 24"
+                        fill="currentColor"
+                    >
+                        <path
+                            d="M21 2V22H19V14H16V7C16 4.23858 18.2386 2 21 2ZM9 13.9V22H7V13.9C4.71776 13.4367 3 11.419 3 9V3H5V10H7V3H9V10H11V3H13V9C13 11.419 11.2822 13.4367 9 13.9Z"
+                        ></path>
+                    </svg>
+                    <span
+                        class="underline decoration-gray-400 group-hover:decoration-yellow-400"
+                        >gourmet food</span
+                    >
                 </a>
                 ,
-                <a class="-mr-0.5 ml-0.5 whitespace-nowrap text-black">
-                    <img
-                        src="icon/music.svg"
-                        class="-mt-0.5 inline-block size-4"
-                    />
-                    <span class="underline">music</span> </a
+                <a
+                    class="-mr-0.5 ml-0.5 whitespace-nowrap text-black group cursor-pointer"
+                >
+                    <svg
+                        class="-mt-0.5 inline-block size-4 fill-orange-400"
+                        xmlns="http://www.w3.org/2000/svg"
+                        viewBox="0 0 24 24"
+                    >
+                        <path
+                            d="M20 3V17C20 19.2091 18.2091 21 16 21C13.7909 21 12 19.2091 12 17C12 14.7909 13.7909 13 16 13C16.7286 13 17.4117 13.1948 18 13.5351V6H9V17C9 19.2091 7.20914 21 5 21C2.79086 21 1 19.2091 1 17C1 14.7909 2.79086 13 5 13C5.72857 13 6.41165 13.1948 7 13.5351V3H20Z"
+                        ></path>
+                    </svg>
+                    <span
+                        class="underline decoration-gray-400 group-hover:decoration-orange-400"
+                        >music</span
+                    > </a
                 >.
             </p>
             <p class="mt-4">
                 You can also find me on
-                <a class="mr-0.5 ml-0.5 whitespace-nowrap text-black">
+                <a
+                    class="mr-0.5 ml-0.5 whitespace-nowrap text-black group cursor-pointer"
+                    href="https://x.com/kiminori_me"
+                    target="_blank"
+                >
                     <svg
                         xmlns="http://www.w3.org/2000/svg"
                         viewBox="0 0 24 24"
@@ -47,28 +72,46 @@
                         ></path>
                     </svg>
 
-                    <span class="-ml-0.5 underline">@kiminori_me</span>
+                    <span
+                        class="-ml-0.5 underline decoration-gray-400 group-hover:decoration-gray-600"
+                        >@kiminori_me</span
+                    >
                 </a>
                 and
-                <a class="-mr-0.5 ml-0.5 whitespace-nowrap text-black">
+                <a
+                    class="-mr-0.5 ml-0.5 whitespace-nowrap text-black group cursor-pointer"
+                >
                     <img
                         src="icon/instagram.svg"
                         class="-mt-0.5 inline-block size-4"
                     />
-                    <span class="underline">@tngw_k</span>
+                    <span
+                        class="underline decoration-gray-400 group-hover:decoration-gray-600"
+                        >@tngw_k</span
+                    >
                 </a>
                 . Some of my work is on
-                <a class="-mr-0.5 ml-0.5 whitespace-nowrap text-black">
+                <a
+                    class="-mr-0.5 ml-0.5 whitespace-nowrap text-black group cursor-pointer"
+                >
                     <img
                         src="icon/github.svg"
                         class="-mt-0.5 inline-block h-4"
                     />
-                    <span class="-ml-0.5 underline">GitHub</span>
+                    <span
+                        class="-ml-0.5 underline decoration-gray-400 group-hover:decoration-gray-600"
+                        >GitHub</span
+                    >
                 </a>
                 , too. And if you ever want to get in touch, you can reach me at
-                <a class="-mr-0.5 ml-0.5 whitespace-nowrap text-black">
+                <a
+                    class="-mr-0.5 ml-0.5 whitespace-nowrap text-black cursor-pointer group"
+                >
                     <img src="icon/mail.svg" class="-mt-0.5 inline-block h-4" />
-                    <span class="-ml-0.5 underline">hello@kiminori.me</span>
+                    <span
+                        class="-ml-0.5 underline decoration-gray-400 group-hover:decoration-gray-600"
+                        >hello@kiminori.me</span
+                    >
                 </a>
                 .
             </p>
@@ -82,7 +125,9 @@
             <a
                 class="flex items-center justify-center rounded-full bg-gray-100 px-2 py-0.5 text-xs"
             >
-                <span>6</span>
+                <span
+                    >{{ (where site.RegularPages "Section" "projects") | len }}</span
+                >
             </a>
             <a
                 class="ml-auto flex cursor-pointer items-center justify-center gap-1 rounded-full border border-gray-200 py-2 pr-3 pl-4 text-sm hover:bg-gray-50"
@@ -103,74 +148,39 @@
         <div
             class="grid w-full max-w-2xl grid-cols-1 gap-x-8 gap-y-12 sm:grid-cols-2"
         >
-            <article>
-                <a class="group block cursor-pointer">
-                    <div
-                        class="aspect-square w-full overflow-hidden rounded-2xl bg-gray-100"
+            {{ range first 4 (where site.RegularPages "Section" "projects") }}
+                {{ $thumbnail := (.Resources.GetMatch "img/thumbnail.png").Process "webp" }}
+                {{ $icon := (.Resources.GetMatch "img/icon.png").Process "webp" }}
+                <article>
+                    <a
+                        class="group block cursor-pointer"
+                        href="{{ .RelPermalink }}"
                     >
-                        <img src="img/project2.png" class="h-full w-full" />
-                    </div>
-                    <div class="mx-0.5 mt-6 flex items-center justify-between">
-                        <div class="flex items-center gap-2">
-                            <img src="img/project1_icon.png" class="h-5" />
-                            <h2 class="text-sm">Syllabus Search</h2>
-                        </div>
-                        <span class="text-xs text-gray-400">Search System</span>
-                    </div>
-                </a>
-            </article>
-            <article>
-                <a class="group block cursor-pointer">
-                    <div
-                        class="aspect-square w-full overflow-hidden rounded-2xl bg-gray-100"
-                    >
-                        <img src="img/project1.png" class="h-full w-full" />
-                    </div>
-                    <div class="mx-0.5 mt-6 flex items-center justify-between">
-                        <div class="flex items-center gap-2">
-                            <img src="img/project1_icon.png" class="h-5" />
-                            <h2 class="text-sm">SCRAB</h2>
-                        </div>
-                        <span class="text-xs text-gray-400"
-                            >AR Game Concept</span
+                        <div
+                            class="aspect-square w-full overflow-hidden rounded-2xl bg-gray-100"
                         >
-                    </div>
-                </a>
-            </article>
-            <article>
-                <a class="group block cursor-pointer">
-                    <div
-                        class="aspect-square w-full overflow-hidden rounded-2xl bg-gray-100"
-                    >
-                        <img src="img/project3.png" class="h-full w-full" />
-                    </div>
-                    <div class="mx-0.5 mt-6 flex items-center justify-between">
-                        <div class="flex items-center gap-2">
-                            <img src="img/project3_icon.png" class="h-5" />
-                            <h2 class="text-sm">Jobs</h2>
+                            <img
+                                src="{{ $thumbnail.RelPermalink }}"
+                                class="h-full w-full"
+                            />
                         </div>
-                        <span class="text-xs text-gray-400"
-                            >Management App</span
+                        <div
+                            class="mx-0.5 mt-6 flex items-center justify-between"
                         >
-                    </div>
-                </a>
-            </article>
-            <article>
-                <a class="group block cursor-pointer">
-                    <div
-                        class="aspect-square w-full overflow-hidden rounded-2xl bg-gray-100"
-                    >
-                        <img src="img/project2.png" class="h-full w-full" />
-                    </div>
-                    <div class="mx-0.5 mt-6 flex items-center justify-between">
-                        <div class="flex items-center gap-2">
-                            <img src="img/project1_icon.png" class="h-5" />
-                            <h2 class="text-sm">Syllabus Search</h2>
+                            <div class="flex items-center gap-2">
+                                <img
+                                    src="{{ $icon.RelPermalink }}"
+                                    class="h-5"
+                                />
+                                <h2 class="text-sm">{{ .Title }}</h2>
+                            </div>
+                            <span class="text-xs text-gray-400"
+                                >{{ .Params.description }}</span
+                            >
                         </div>
-                        <span class="text-xs text-gray-400">Search System</span>
-                    </div>
-                </a>
-            </article>
+                    </a>
+                </article>
+            {{ end }}
         </div>
     </div>
 
@@ -181,7 +191,9 @@
             <a
                 class="flex items-center justify-center rounded-full bg-gray-100 px-2 py-0.5 text-xs"
             >
-                <span>34</span>
+                <span
+                    >{{ (where site.RegularPages "Section" "writing") | len }}</span
+                >
             </a>
             <a
                 class="ml-auto flex cursor-pointer items-center justify-center gap-1 rounded-full border border-gray-200 py-2 pr-3 pl-4 text-sm hover:bg-gray-50"
@@ -200,126 +212,22 @@
             </a>
         </div>
         <div class="flex w-full max-w-2xl flex-col gap-6">
-            <article>
-                <a
-                    class="block flex flex-col justify-center gap-2 sm:w-full sm:flex-row sm:items-center sm:gap-4"
-                    href="/single.html"
-                >
-                    <h2 class="min-w-0 truncate">今月のポメロ 26年10月</h2>
-                    <div
-                        class="hidden flex-1 border-t-2 border-dotted border-gray-200 sm:block"
-                    ></div>
-                    <span class="shrink-0 text-xs text-gray-400"
-                        >2026-11-14</span
+            {{ range first 8 (where site.RegularPages "Section" "writing") }}
+                <article>
+                    <a
+                        class="flex flex-col justify-center gap-2 sm:w-full sm:flex-row sm:items-center sm:gap-4"
+                        href="/single.html"
                     >
-                </a>
-            </article>
-            <article>
-                <a
-                    class="block flex flex-col justify-center gap-2 sm:w-full sm:flex-row sm:items-center sm:gap-4"
-                    href="/single.html"
-                >
-                    <h2 class="min-w-0 truncate">
-                        長めのタイトルをこういうふうに書いてチェックしてみるんですね
-                    </h2>
-                    <div
-                        class="hidden flex-1 border-t-2 border-dotted border-gray-200 sm:block"
-                    ></div>
-                    <span class="shrink-0 text-xs text-gray-400"
-                        >2026-11-14</span
-                    >
-                </a>
-            </article>
-            <article>
-                <a
-                    class="block flex flex-col justify-center gap-2 sm:w-full sm:flex-row sm:items-center sm:gap-4"
-                    href="/single.html"
-                >
-                    <h2 class="min-w-0 truncate">今月のポメロ 26年10月</h2>
-                    <div
-                        class="hidden flex-1 border-t-2 border-dotted border-gray-200 sm:block"
-                    ></div>
-                    <span class="shrink-0 text-xs text-gray-400"
-                        >2026-11-14</span
-                    >
-                </a>
-            </article>
-            <article>
-                <a
-                    class="block flex flex-col justify-center gap-2 sm:w-full sm:flex-row sm:items-center sm:gap-4"
-                    href="/single.html"
-                >
-                    <h2 class="min-w-0 truncate">
-                        長めのタイトルをこういうふうに書いてチェックしてみるんですね
-                    </h2>
-                    <div
-                        class="hidden flex-1 border-t-2 border-dotted border-gray-200 sm:block"
-                    ></div>
-                    <span class="shrink-0 text-xs text-gray-400"
-                        >2026-11-14</span
-                    >
-                </a>
-            </article>
-            <article>
-                <a
-                    class="block flex flex-col justify-center gap-2 sm:w-full sm:flex-row sm:items-center sm:gap-4"
-                    href="/single.html"
-                >
-                    <h2 class="min-w-0 truncate">今月のポメロ 26年10月</h2>
-                    <div
-                        class="hidden flex-1 border-t-2 border-dotted border-gray-200 sm:block"
-                    ></div>
-                    <span class="shrink-0 text-xs text-gray-400"
-                        >2026-11-14</span
-                    >
-                </a>
-            </article>
-            <article>
-                <a
-                    class="block flex flex-col justify-center gap-2 sm:w-full sm:flex-row sm:items-center sm:gap-4"
-                    href="/single.html"
-                >
-                    <h2 class="min-w-0 truncate">
-                        長めのタイトルをこういうふうに書いてチェックしてみるんですね
-                    </h2>
-                    <div
-                        class="hidden flex-1 border-t-2 border-dotted border-gray-200 sm:block"
-                    ></div>
-                    <span class="shrink-0 text-xs text-gray-400"
-                        >2026-11-14</span
-                    >
-                </a>
-            </article>
-            <article>
-                <a
-                    class="block flex flex-col justify-center gap-2 sm:w-full sm:flex-row sm:items-center sm:gap-4"
-                    href="/single.html"
-                >
-                    <h2 class="min-w-0 truncate">今月のポメロ 26年10月</h2>
-                    <div
-                        class="hidden flex-1 border-t-2 border-dotted border-gray-200 sm:block"
-                    ></div>
-                    <span class="shrink-0 text-xs text-gray-400"
-                        >2026-11-14</span
-                    >
-                </a>
-            </article>
-            <article>
-                <a
-                    class="block flex flex-col justify-center gap-2 sm:w-full sm:flex-row sm:items-center sm:gap-4"
-                    href="/single.html"
-                >
-                    <h2 class="min-w-0 truncate">
-                        長めのタイトルをこういうふうに書いてチェックしてみるんですね
-                    </h2>
-                    <div
-                        class="hidden flex-1 border-t-2 border-dotted border-gray-200 sm:block"
-                    ></div>
-                    <span class="shrink-0 text-xs text-gray-400"
-                        >2026-11-14</span
-                    >
-                </a>
-            </article>
+                        <h2 class="min-w-0 truncate">{{ .Title }}</h2>
+                        <div
+                            class="hidden flex-1 border-t-2 border-dotted border-gray-200 sm:block"
+                        ></div>
+                        <span class="shrink-0 text-xs text-gray-400"
+                            >{{ .Date.Format "2006-01-02" }}</span
+                        >
+                    </a>
+                </article>
+            {{ end }}
         </div>
     </div>
     <!-- Clips -->
@@ -329,7 +237,9 @@
             <a
                 class="flex items-center justify-center rounded-full bg-gray-100 px-2 py-0.5 text-xs"
             >
-                <span>120</span>
+                <span
+                    >{{ (where site.RegularPages "Section" "clips") | len }}</span
+                >
             </a>
             <a
                 class="ml-auto flex cursor-pointer items-center justify-center gap-1 rounded-full border border-gray-200 py-2 pr-3 pl-4 text-sm hover:bg-gray-50"
@@ -351,168 +261,29 @@
             data-clip-stage
             class="h-112.5 w-full max-w-2xl overflow-hidden rounded-xl bg-gray-100"
         >
-            <div class="clip-track" data-clip-track>
-                <!-- 上段を右から左へ、続けて下段を左から右へ流れる順番 -->
+            {{ range (where site.RegularPages "Section" "clips") }}
                 <a
                     class="w-64 shrink-0 drop-shadow-sm drop-shadow-gray-100"
-                    href="https://youtu.be/AbxzlgJTM-I?si=_6tTRcNncwkp6xk7"
+                    href="{{ .Params.link }}"
                     target="_blank"
                 >
                     <img
-                        src="https://img.youtube.com/vi/AbxzlgJTM-I/sddefault.jpg"
+                        src="{{ .Params.image }}"
                         class="block aspect-video rounded-t-xl object-cover"
                     />
                     <div class="rounded-b-xl bg-white p-3">
                         <h2 class="line-clamp-1 text-xs">
-                            初星学園 「VEIL」Official Music Video (HATSUBOSHI
-                            GAKUEN - VEIL)
+                            {{ .Title }}
                         </h2>
-                        <span class="text-xs text-gray-400">youtube.com</span>
+                        {{ $domain := .Params.sub }}
+                        {{ if not $domain }}
+                            {{ $url := urls.Parse .Params.link }}
+                            {{ $domain = strings.TrimPrefix "www." $url.Hostname }}
+                        {{ end }}
+                        <span class="text-xs text-gray-400">{{ $domain }}</span>
                     </div>
                 </a>
-                <a
-                    class="w-64 shrink-0 drop-shadow-sm drop-shadow-gray-100"
-                    href="https://www.fabianschultz.com/"
-                    target="_blank"
-                >
-                    <img
-                        src="https://fabianschultz.com/social.png"
-                        class="block aspect-video rounded-t-xl object-cover"
-                    />
-                    <div class="rounded-b-xl bg-white p-3">
-                        <h2 class="text-xs">Fabian Schultz</h2>
-                        <span class="text-xs text-gray-400"
-                            >fabianschultz.com</span
-                        >
-                    </div>
-                </a>
-                <a
-                    class="w-64 shrink-0 drop-shadow-sm drop-shadow-gray-100"
-                    href="/"
-                    target="_blank"
-                >
-                    <img
-                        src="img/image.jpg"
-                        class="block aspect-video rounded-t-xl object-cover"
-                    />
-                    <div class="rounded-b-xl bg-white p-3">
-                        <h2 class="text-xs">チーズデミグラスオムライス</h2>
-                        <span class="text-xs text-gray-400">味の店一番</span>
-                    </div>
-                </a>
-                <a
-                    class="w-64 shrink-0 drop-shadow-sm drop-shadow-gray-100"
-                    href="https://morohoshi.site/"
-                    target="_blank"
-                >
-                    <img
-                        src="https://storage.googleapis.com/production-os-assets/assets/eb880a1f-1d90-4f96-866c-a264f8b8e624"
-                        class="block aspect-video rounded-t-xl object-cover"
-                    />
-                    <div class="rounded-b-xl bg-white p-3">
-                        <h2 class="text-xs">
-                            Shizuku Morohoshi | ポートフォリオサイト
-                        </h2>
-                        <span class="text-xs text-gray-400"
-                            >morohoshi.site</span
-                        >
-                    </div>
-                </a>
-                <a
-                    class="w-64 shrink-0 drop-shadow-sm drop-shadow-gray-100"
-                    href="https://mamuso.dev/"
-                    target="_blank"
-                >
-                    <img
-                        src="https://mamuso.dev/images/og.png"
-                        class="block aspect-video rounded-t-xl object-cover"
-                    />
-                    <div class="rounded-b-xl bg-white p-3">
-                        <h2 class="text-xs">mamuso - manuel muñoz solera</h2>
-                        <span class="text-xs text-gray-400">mamuso.dev</span>
-                    </div>
-                </a>
-                <a
-                    class="w-64 shrink-0 drop-shadow-sm drop-shadow-gray-100"
-                    href="https://bencho.dev/"
-                    target="_blank"
-                >
-                    <img
-                        src="https://bencho.dev/share-cover-ring.png"
-                        class="block aspect-video rounded-t-xl object-cover"
-                    />
-                    <div class="rounded-b-xl bg-white p-3">
-                        <h2 class="line-clamp-1 text-xs">
-                            Bencho — Interactive React UI Components &
-                            Micro-interactions
-                        </h2>
-                        <span class="text-xs text-gray-400">bencho.dev</span>
-                    </div>
-                </a>
-                <a
-                    class="w-64 shrink-0 drop-shadow-sm drop-shadow-gray-100"
-                    href="https://note.com/inofthefor/n/ne0773608bbfe"
-                    target="_blank"
-                >
-                    <img
-                        src="https://assets.st-note.com/production/uploads/images/289848770/rectangle_large_type_2_9c7b515f8bc1e81da2afad158fae7d41.jpeg?fit=bounds&quality=85&width=1280"
-                        class="block aspect-video rounded-t-xl object-cover"
-                    />
-                    <div class="rounded-b-xl bg-white p-3">
-                        <h2 class="line-clamp-1 text-xs">
-                            日本のすごいデザイナー54選 2026（前期）｜村田 俊英 /
-                            デザイナー
-                        </h2>
-                        <span class="text-xs text-gray-400">note.com</span>
-                    </div>
-                </a>
-                <a
-                    class="w-64 shrink-0 drop-shadow-sm drop-shadow-gray-100"
-                    href="/"
-                    target="_blank"
-                >
-                    <img
-                        src="img/image2.jpg"
-                        class="block aspect-video rounded-t-xl object-cover"
-                    />
-                    <div class="rounded-b-xl bg-white p-3">
-                        <h2 class="text-xs">しょうゆラーメン</h2>
-                        <span class="text-xs text-gray-400"
-                            >ロケットキッチン</span
-                        >
-                    </div>
-                </a>
-                <a
-                    class="w-64 shrink-0 drop-shadow-sm drop-shadow-gray-100"
-                    href="https://youtu.be/B3j5Z5NkCxw?si=eqTqjxdH2IPqSLSZ"
-                    target="_blank"
-                >
-                    <img
-                        src="http://img.youtube.com/vi/B3j5Z5NkCxw/sddefault.jpg"
-                        class="block aspect-video rounded-t-xl object-cover"
-                    />
-                    <div class="rounded-b-xl bg-white p-3">
-                        <h2 class="text-xs">
-                            Deathpact - 0506+056 (Official Audio)
-                        </h2>
-                        <span class="text-xs text-gray-400">youtube.com</span>
-                    </div>
-                </a>
-                <a
-                    class="w-64 shrink-0 drop-shadow-sm drop-shadow-gray-100"
-                    href="https://unvalley.me/ja/things"
-                    target="_blank"
-                >
-                    <img
-                        src="https://unvalley.me/static/things/og.jpg"
-                        class="block aspect-video rounded-t-xl object-cover"
-                    />
-                    <div class="rounded-b-xl bg-white p-3">
-                        <h2 class="line-clamp-1 text-xs">もの</h2>
-                        <span class="text-xs text-gray-400">unvalley.me</span>
-                    </div>
-                </a>
-            </div>
+            {{ end }}
         </div>
     </div>
 {{ end }}

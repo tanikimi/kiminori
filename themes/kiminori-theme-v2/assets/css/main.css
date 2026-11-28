@@ -8,13 +8,13 @@ body {
 
 /* Clip marquee */
 [data-clip-stage] {
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
+  position: relative;
   cursor: grab;
   touch-action: pan-y;
   user-select: none;
   -webkit-user-select: none;
+  --clip-gap: 16px;
+  --clip-row-gap: 40px;
 }
 [data-clip-stage].is-dragging {
   cursor: grabbing;
@@ -29,16 +29,7 @@ body {
 [data-clip-stage] img {
   -webkit-user-drag: none;
 }
-.clip-track {
-  position: relative;
-  width: 120%;
-  margin-left: -10%;
-  flex: none;
-  height: calc(var(--clip-card-height, 208px) * 2 + var(--clip-row-gap, 40px));
-  --clip-gap: 16px;
-  --clip-row-gap: 40px;
-}
-.clip-track > a {
+[data-clip-stage] > a {
   position: absolute;
   top: 0;
   left: 0;

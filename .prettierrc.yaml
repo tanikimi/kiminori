@@ -7,3 +7,4 @@ overrides:
     options:
       parser: go-template
       tabWidth: 4
+      singleQuote: true
