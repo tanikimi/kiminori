@@ -1,0 +1,518 @@
+{{ define "main" }}
+    <!-- bio -->
+    <div class="mt-48 flex w-full justify-center">
+        <div class="max-w-xl leading-relaxed text-gray-400">
+            <p>
+                Hi there, I’m
+                <span class="-mr-1 ml-0.5 text-black">
+                    <img src="icon/icon.svg" class="-mt-1 inline-block h-4" />
+                    Kiminori Tanigawa
+                </span>
+                .
+            </p>
+            <p>
+                I’m based in <span class="text-black">Osaka</span>, playing
+                around with <span class="text-black">design</span> and
+                <span class="text-black">development</span>.
+            </p>
+            <p class="mt-4">
+                I enjoy various hobbies such as
+                <a class="-mr-0.5 ml-0.5 whitespace-nowrap text-black">
+                    <img
+                        src="icon/gourmet.svg"
+                        class="-mt-0.5 inline-block size-4"
+                    />
+                    <span class="underline">gourmet food</span>
+                </a>
+                ,
+                <a class="-mr-0.5 ml-0.5 whitespace-nowrap text-black">
+                    <img
+                        src="icon/music.svg"
+                        class="-mt-0.5 inline-block size-4"
+                    />
+                    <span class="underline">music</span> </a
+                >.
+            </p>
+            <p class="mt-4">
+                You can also find me on
+                <a class="mr-0.5 ml-0.5 whitespace-nowrap text-black">
+                    <svg
+                        xmlns="http://www.w3.org/2000/svg"
+                        viewBox="0 0 24 24"
+                        fill="#1DA1F2"
+                        class="inline-block size-4"
+                    >
+                        <path
+                            d="M22.2125 5.65605C21.4491 5.99375 20.6395 6.21555 19.8106 6.31411C20.6839 5.79132 21.3374 4.9689 21.6493 4.00005C20.8287 4.48761 19.9305 4.83077 18.9938 5.01461C18.2031 4.17106 17.098 3.69303 15.9418 3.69434C13.6326 3.69434 11.7597 5.56661 11.7597 7.87683C11.7597 8.20458 11.7973 8.52242 11.8676 8.82909C8.39047 8.65404 5.31007 6.99005 3.24678 4.45941C2.87529 5.09767 2.68005 5.82318 2.68104 6.56167C2.68104 8.01259 3.4196 9.29324 4.54149 10.043C3.87737 10.022 3.22788 9.84264 2.64718 9.51973C2.64654 9.5373 2.64654 9.55487 2.64654 9.57148C2.64654 11.5984 4.08819 13.2892 6.00199 13.6731C5.6428 13.7703 5.27232 13.8194 4.90022 13.8191C4.62997 13.8191 4.36771 13.7942 4.11279 13.7453C4.64531 15.4065 6.18886 16.6159 8.0196 16.6491C6.53813 17.8118 4.70869 18.4426 2.82543 18.4399C2.49212 18.4402 2.15909 18.4205 1.82812 18.3811C3.74004 19.6102 5.96552 20.2625 8.23842 20.2601C15.9316 20.2601 20.138 13.8875 20.138 8.36111C20.138 8.1803 20.1336 7.99886 20.1256 7.81997C20.9443 7.22845 21.651 6.49567 22.2125 5.65605Z"
+                        ></path>
+                    </svg>
+
+                    <span class="-ml-0.5 underline">@kiminori_me</span>
+                </a>
+                and
+                <a class="-mr-0.5 ml-0.5 whitespace-nowrap text-black">
+                    <img
+                        src="icon/instagram.svg"
+                        class="-mt-0.5 inline-block size-4"
+                    />
+                    <span class="underline">@tngw_k</span>
+                </a>
+                . Some of my work is on
+                <a class="-mr-0.5 ml-0.5 whitespace-nowrap text-black">
+                    <img
+                        src="icon/github.svg"
+                        class="-mt-0.5 inline-block h-4"
+                    />
+                    <span class="-ml-0.5 underline">GitHub</span>
+                </a>
+                , too. And if you ever want to get in touch, you can reach me at
+                <a class="-mr-0.5 ml-0.5 whitespace-nowrap text-black">
+                    <img src="icon/mail.svg" class="-mt-0.5 inline-block h-4" />
+                    <span class="-ml-0.5 underline">hello@kiminori.me</span>
+                </a>
+                .
+            </p>
+        </div>
+    </div>
+
+    <!-- Projects -->
+    <div class="mt-48 flex w-full flex-col items-center">
+        <div class="mb-12 flex w-full max-w-2xl items-center gap-2">
+            <h2 class="text-xl font-medium">Projects</h2>
+            <a
+                class="flex items-center justify-center rounded-full bg-gray-100 px-2 py-0.5 text-xs"
+            >
+                <span>6</span>
+            </a>
+            <a
+                class="ml-auto flex cursor-pointer items-center justify-center gap-1 rounded-full border border-gray-200 py-2 pr-3 pl-4 text-sm hover:bg-gray-50"
+            >
+                <span>All</span>
+                <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    viewBox="0 0 24 24"
+                    fill="currentColor"
+                    class="size-4"
+                >
+                    <path
+                        d="M16.1716 10.9999L10.8076 5.63589L12.2218 4.22168L20 11.9999L12.2218 19.778L10.8076 18.3638L16.1716 12.9999H4V10.9999H16.1716Z"
+                    ></path>
+                </svg>
+            </a>
+        </div>
+        <div
+            class="grid w-full max-w-2xl grid-cols-1 gap-x-8 gap-y-12 sm:grid-cols-2"
+        >
+            <article>
+                <a class="group block cursor-pointer">
+                    <div
+                        class="aspect-square w-full overflow-hidden rounded-2xl bg-gray-100"
+                    >
+                        <img src="img/project2.png" class="h-full w-full" />
+                    </div>
+                    <div class="mx-0.5 mt-6 flex items-center justify-between">
+                        <div class="flex items-center gap-2">
+                            <img src="img/project1_icon.png" class="h-5" />
+                            <h2 class="text-sm">Syllabus Search</h2>
+                        </div>
+                        <span class="text-xs text-gray-400">Search System</span>
+                    </div>
+                </a>
+            </article>
+            <article>
+                <a class="group block cursor-pointer">
+                    <div
+                        class="aspect-square w-full overflow-hidden rounded-2xl bg-gray-100"
+                    >
+                        <img src="img/project1.png" class="h-full w-full" />
+                    </div>
+                    <div class="mx-0.5 mt-6 flex items-center justify-between">
+                        <div class="flex items-center gap-2">
+                            <img src="img/project1_icon.png" class="h-5" />
+                            <h2 class="text-sm">SCRAB</h2>
+                        </div>
+                        <span class="text-xs text-gray-400"
+                            >AR Game Concept</span
+                        >
+                    </div>
+                </a>
+            </article>
+            <article>
+                <a class="group block cursor-pointer">
+                    <div
+                        class="aspect-square w-full overflow-hidden rounded-2xl bg-gray-100"
+                    >
+                        <img src="img/project3.png" class="h-full w-full" />
+                    </div>
+                    <div class="mx-0.5 mt-6 flex items-center justify-between">
+                        <div class="flex items-center gap-2">
+                            <img src="img/project3_icon.png" class="h-5" />
+                            <h2 class="text-sm">Jobs</h2>
+                        </div>
+                        <span class="text-xs text-gray-400"
+                            >Management App</span
+                        >
+                    </div>
+                </a>
+            </article>
+            <article>
+                <a class="group block cursor-pointer">
+                    <div
+                        class="aspect-square w-full overflow-hidden rounded-2xl bg-gray-100"
+                    >
+                        <img src="img/project2.png" class="h-full w-full" />
+                    </div>
+                    <div class="mx-0.5 mt-6 flex items-center justify-between">
+                        <div class="flex items-center gap-2">
+                            <img src="img/project1_icon.png" class="h-5" />
+                            <h2 class="text-sm">Syllabus Search</h2>
+                        </div>
+                        <span class="text-xs text-gray-400">Search System</span>
+                    </div>
+                </a>
+            </article>
+        </div>
+    </div>
+
+    <!-- Writing -->
+    <div class="mt-48 flex w-full flex-col items-center">
+        <div class="mb-12 flex w-full max-w-2xl items-center gap-2">
+            <h2 class="text-xl font-medium">Writing</h2>
+            <a
+                class="flex items-center justify-center rounded-full bg-gray-100 px-2 py-0.5 text-xs"
+            >
+                <span>34</span>
+            </a>
+            <a
+                class="ml-auto flex cursor-pointer items-center justify-center gap-1 rounded-full border border-gray-200 py-2 pr-3 pl-4 text-sm hover:bg-gray-50"
+            >
+                <span>All</span>
+                <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    viewBox="0 0 24 24"
+                    fill="currentColor"
+                    class="size-4"
+                >
+                    <path
+                        d="M16.1716 10.9999L10.8076 5.63589L12.2218 4.22168L20 11.9999L12.2218 19.778L10.8076 18.3638L16.1716 12.9999H4V10.9999H16.1716Z"
+                    ></path>
+                </svg>
+            </a>
+        </div>
+        <div class="flex w-full max-w-2xl flex-col gap-6">
+            <article>
+                <a
+                    class="block flex flex-col justify-center gap-2 sm:w-full sm:flex-row sm:items-center sm:gap-4"
+                    href="/single.html"
+                >
+                    <h2 class="min-w-0 truncate">今月のポメロ 26年10月</h2>
+                    <div
+                        class="hidden flex-1 border-t-2 border-dotted border-gray-200 sm:block"
+                    ></div>
+                    <span class="shrink-0 text-xs text-gray-400"
+                        >2026-11-14</span
+                    >
+                </a>
+            </article>
+            <article>
+                <a
+                    class="block flex flex-col justify-center gap-2 sm:w-full sm:flex-row sm:items-center sm:gap-4"
+                    href="/single.html"
+                >
+                    <h2 class="min-w-0 truncate">
+                        長めのタイトルをこういうふうに書いてチェックしてみるんですね
+                    </h2>
+                    <div
+                        class="hidden flex-1 border-t-2 border-dotted border-gray-200 sm:block"
+                    ></div>
+                    <span class="shrink-0 text-xs text-gray-400"
+                        >2026-11-14</span
+                    >
+                </a>
+            </article>
+            <article>
+                <a
+                    class="block flex flex-col justify-center gap-2 sm:w-full sm:flex-row sm:items-center sm:gap-4"
+                    href="/single.html"
+                >
+                    <h2 class="min-w-0 truncate">今月のポメロ 26年10月</h2>
+                    <div
+                        class="hidden flex-1 border-t-2 border-dotted border-gray-200 sm:block"
+                    ></div>
+                    <span class="shrink-0 text-xs text-gray-400"
+                        >2026-11-14</span
+                    >
+                </a>
+            </article>
+            <article>
+                <a
+                    class="block flex flex-col justify-center gap-2 sm:w-full sm:flex-row sm:items-center sm:gap-4"
+                    href="/single.html"
+                >
+                    <h2 class="min-w-0 truncate">
+                        長めのタイトルをこういうふうに書いてチェックしてみるんですね
+                    </h2>
+                    <div
+                        class="hidden flex-1 border-t-2 border-dotted border-gray-200 sm:block"
+                    ></div>
+                    <span class="shrink-0 text-xs text-gray-400"
+                        >2026-11-14</span
+                    >
+                </a>
+            </article>
+            <article>
+                <a
+                    class="block flex flex-col justify-center gap-2 sm:w-full sm:flex-row sm:items-center sm:gap-4"
+                    href="/single.html"
+                >
+                    <h2 class="min-w-0 truncate">今月のポメロ 26年10月</h2>
+                    <div
+                        class="hidden flex-1 border-t-2 border-dotted border-gray-200 sm:block"
+                    ></div>
+                    <span class="shrink-0 text-xs text-gray-400"
+                        >2026-11-14</span
+                    >
+                </a>
+            </article>
+            <article>
+                <a
+                    class="block flex flex-col justify-center gap-2 sm:w-full sm:flex-row sm:items-center sm:gap-4"
+                    href="/single.html"
+                >
+                    <h2 class="min-w-0 truncate">
+                        長めのタイトルをこういうふうに書いてチェックしてみるんですね
+                    </h2>
+                    <div
+                        class="hidden flex-1 border-t-2 border-dotted border-gray-200 sm:block"
+                    ></div>
+                    <span class="shrink-0 text-xs text-gray-400"
+                        >2026-11-14</span
+                    >
+                </a>
+            </article>
+            <article>
+                <a
+                    class="block flex flex-col justify-center gap-2 sm:w-full sm:flex-row sm:items-center sm:gap-4"
+                    href="/single.html"
+                >
+                    <h2 class="min-w-0 truncate">今月のポメロ 26年10月</h2>
+                    <div
+                        class="hidden flex-1 border-t-2 border-dotted border-gray-200 sm:block"
+                    ></div>
+                    <span class="shrink-0 text-xs text-gray-400"
+                        >2026-11-14</span
+                    >
+                </a>
+            </article>
+            <article>
+                <a
+                    class="block flex flex-col justify-center gap-2 sm:w-full sm:flex-row sm:items-center sm:gap-4"
+                    href="/single.html"
+                >
+                    <h2 class="min-w-0 truncate">
+                        長めのタイトルをこういうふうに書いてチェックしてみるんですね
+                    </h2>
+                    <div
+                        class="hidden flex-1 border-t-2 border-dotted border-gray-200 sm:block"
+                    ></div>
+                    <span class="shrink-0 text-xs text-gray-400"
+                        >2026-11-14</span
+                    >
+                </a>
+            </article>
+        </div>
+    </div>
+    <!-- Clips -->
+    <div class="mt-48 flex w-full flex-col items-center">
+        <div class="mb-12 flex w-full max-w-2xl items-center gap-2">
+            <h2 class="text-xl font-medium">Clips</h2>
+            <a
+                class="flex items-center justify-center rounded-full bg-gray-100 px-2 py-0.5 text-xs"
+            >
+                <span>120</span>
+            </a>
+            <a
+                class="ml-auto flex cursor-pointer items-center justify-center gap-1 rounded-full border border-gray-200 py-2 pr-3 pl-4 text-sm hover:bg-gray-50"
+            >
+                <span>All</span>
+                <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    viewBox="0 0 24 24"
+                    fill="currentColor"
+                    class="size-4"
+                >
+                    <path
+                        d="M16.1716 10.9999L10.8076 5.63589L12.2218 4.22168L20 11.9999L12.2218 19.778L10.8076 18.3638L16.1716 12.9999H4V10.9999H16.1716Z"
+                    ></path>
+                </svg>
+            </a>
+        </div>
+        <div
+            data-clip-stage
+            class="h-112.5 w-full max-w-2xl overflow-hidden rounded-xl bg-gray-100"
+        >
+            <div class="clip-track" data-clip-track>
+                <!-- 上段を右から左へ、続けて下段を左から右へ流れる順番 -->
+                <a
+                    class="w-64 shrink-0 drop-shadow-sm drop-shadow-gray-100"
+                    href="https://youtu.be/AbxzlgJTM-I?si=_6tTRcNncwkp6xk7"
+                    target="_blank"
+                >
+                    <img
+                        src="https://img.youtube.com/vi/AbxzlgJTM-I/sddefault.jpg"
+                        class="block aspect-video rounded-t-xl object-cover"
+                    />
+                    <div class="rounded-b-xl bg-white p-3">
+                        <h2 class="line-clamp-1 text-xs">
+                            初星学園 「VEIL」Official Music Video (HATSUBOSHI
+                            GAKUEN - VEIL)
+                        </h2>
+                        <span class="text-xs text-gray-400">youtube.com</span>
+                    </div>
+                </a>
+                <a
+                    class="w-64 shrink-0 drop-shadow-sm drop-shadow-gray-100"
+                    href="https://www.fabianschultz.com/"
+                    target="_blank"
+                >
+                    <img
+                        src="https://fabianschultz.com/social.png"
+                        class="block aspect-video rounded-t-xl object-cover"
+                    />
+                    <div class="rounded-b-xl bg-white p-3">
+                        <h2 class="text-xs">Fabian Schultz</h2>
+                        <span class="text-xs text-gray-400"
+                            >fabianschultz.com</span
+                        >
+                    </div>
+                </a>
+                <a
+                    class="w-64 shrink-0 drop-shadow-sm drop-shadow-gray-100"
+                    href="/"
+                    target="_blank"
+                >
+                    <img
+                        src="img/image.jpg"
+                        class="block aspect-video rounded-t-xl object-cover"
+                    />
+                    <div class="rounded-b-xl bg-white p-3">
+                        <h2 class="text-xs">チーズデミグラスオムライス</h2>
+                        <span class="text-xs text-gray-400">味の店一番</span>
+                    </div>
+                </a>
+                <a
+                    class="w-64 shrink-0 drop-shadow-sm drop-shadow-gray-100"
+                    href="https://morohoshi.site/"
+                    target="_blank"
+                >
+                    <img
+                        src="https://storage.googleapis.com/production-os-assets/assets/eb880a1f-1d90-4f96-866c-a264f8b8e624"
+                        class="block aspect-video rounded-t-xl object-cover"
+                    />
+                    <div class="rounded-b-xl bg-white p-3">
+                        <h2 class="text-xs">
+                            Shizuku Morohoshi | ポートフォリオサイト
+                        </h2>
+                        <span class="text-xs text-gray-400"
+                            >morohoshi.site</span
+                        >
+                    </div>
+                </a>
+                <a
+                    class="w-64 shrink-0 drop-shadow-sm drop-shadow-gray-100"
+                    href="https://mamuso.dev/"
+                    target="_blank"
+                >
+                    <img
+                        src="https://mamuso.dev/images/og.png"
+                        class="block aspect-video rounded-t-xl object-cover"
+                    />
+                    <div class="rounded-b-xl bg-white p-3">
+                        <h2 class="text-xs">mamuso - manuel muñoz solera</h2>
+                        <span class="text-xs text-gray-400">mamuso.dev</span>
+                    </div>
+                </a>
+                <a
+                    class="w-64 shrink-0 drop-shadow-sm drop-shadow-gray-100"
+                    href="https://bencho.dev/"
+                    target="_blank"
+                >
+                    <img
+                        src="https://bencho.dev/share-cover-ring.png"
+                        class="block aspect-video rounded-t-xl object-cover"
+                    />
+                    <div class="rounded-b-xl bg-white p-3">
+                        <h2 class="line-clamp-1 text-xs">
+                            Bencho — Interactive React UI Components &
+                            Micro-interactions
+                        </h2>
+                        <span class="text-xs text-gray-400">bencho.dev</span>
+                    </div>
+                </a>
+                <a
+                    class="w-64 shrink-0 drop-shadow-sm drop-shadow-gray-100"
+                    href="https://note.com/inofthefor/n/ne0773608bbfe"
+                    target="_blank"
+                >
+                    <img
+                        src="https://assets.st-note.com/production/uploads/images/289848770/rectangle_large_type_2_9c7b515f8bc1e81da2afad158fae7d41.jpeg?fit=bounds&quality=85&width=1280"
+                        class="block aspect-video rounded-t-xl object-cover"
+                    />
+                    <div class="rounded-b-xl bg-white p-3">
+                        <h2 class="line-clamp-1 text-xs">
+                            日本のすごいデザイナー54選 2026（前期）｜村田 俊英 /
+                            デザイナー
+                        </h2>
+                        <span class="text-xs text-gray-400">note.com</span>
+                    </div>
+                </a>
+                <a
+                    class="w-64 shrink-0 drop-shadow-sm drop-shadow-gray-100"
+                    href="/"
+                    target="_blank"
+                >
+                    <img
+                        src="img/image2.jpg"
+                        class="block aspect-video rounded-t-xl object-cover"
+                    />
+                    <div class="rounded-b-xl bg-white p-3">
+                        <h2 class="text-xs">しょうゆラーメン</h2>
+                        <span class="text-xs text-gray-400"
+                            >ロケットキッチン</span
+                        >
+                    </div>
+                </a>
+                <a
+                    class="w-64 shrink-0 drop-shadow-sm drop-shadow-gray-100"
+                    href="https://youtu.be/B3j5Z5NkCxw?si=eqTqjxdH2IPqSLSZ"
+                    target="_blank"
+                >
+                    <img
+                        src="http://img.youtube.com/vi/B3j5Z5NkCxw/sddefault.jpg"
+                        class="block aspect-video rounded-t-xl object-cover"
+                    />
+                    <div class="rounded-b-xl bg-white p-3">
+                        <h2 class="text-xs">
+                            Deathpact - 0506+056 (Official Audio)
+                        </h2>
+                        <span class="text-xs text-gray-400">youtube.com</span>
+                    </div>
+                </a>
+                <a
+                    class="w-64 shrink-0 drop-shadow-sm drop-shadow-gray-100"
+                    href="https://unvalley.me/ja/things"
+                    target="_blank"
+                >
+                    <img
+                        src="https://unvalley.me/static/things/og.jpg"
+                        class="block aspect-video rounded-t-xl object-cover"
+                    />
+                    <div class="rounded-b-xl bg-white p-3">
+                        <h2 class="line-clamp-1 text-xs">もの</h2>
+                        <span class="text-xs text-gray-400">unvalley.me</span>
+                    </div>
+                </a>
+            </div>
+        </div>
+    </div>
+{{ end }}

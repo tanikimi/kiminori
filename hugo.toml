@@ -1,9 +1,37 @@
 baseURL = 'https://kiminori.me/'
 title = 'kiminori.me'
-theme = 'kiminori-theme'
+theme = 'kiminori-theme-v2'
 pygmentsUseClasses = true
 
 defaultContentLanguage = "ja"
 [languages]
-    [languages.ja]
-        direction = "ltr"
+[languages.ja]
+direction = "ltr"
+
+[build]
+[build.buildStats]
+enable = true
+[[build.cachebusters]]
+source = 'assets/notwatching/hugo_stats\.json'
+target = 'css'
+[[build.cachebusters]]
+source = '(postcss|tailwind)\.config\.js'
+target = 'css'
+[module]
+[[module.mounts]]
+source = 'assets'
+target = 'assets'
+[[module.mounts]]
+disableWatch = true
+source = 'hugo_stats.json'
+target = 'assets/notwatching/hugo_stats.json'
+[security]
+[security.exec]
+allow = [
+    '^(dart-)?sass$',
+    '^go$',
+    '^git$',
+    '^node$',
+    '^postcss$',
+    '^tailwindcss$',
+]
