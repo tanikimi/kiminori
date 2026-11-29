@@ -333,7 +333,13 @@
 
         stage.addEventListener("pointerup", endDrag);
         stage.addEventListener("pointercancel", endDrag);
-        stage.addEventListener("lostpointercapture", endDrag);
+        stage.addEventListener("lostpointercapture", (event) => {
+            // タッチでは pointerdown の対象が暗黙的にキャプチャされており、
+            // stage に付け替える際に子要素側でも lostpointercapture が発火する。
+            // それはドラッグ継続のためのものなので、stage 自身が失った場合だけ終了する。
+            if (event.target !== stage) return;
+            endDrag(event);
+        });
         stage.addEventListener("dragstart", (event) => event.preventDefault());
         stage.addEventListener("focusin", () => {
             if (stage.scrollLeft !== 0) stage.scrollLeft = 0;
