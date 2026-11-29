@@ -6,9 +6,9 @@
     >
         <ul class="flex w-full items-center gap-4 sm:justify-center">
             <li class="mr-auto shrink-0">
-                <a class="flex items-center gap-2">
+                <a class="flex items-center gap-2" href="{{ "/" | relURL }}">
                     <img
-                        src="icon/icon.svg"
+                        src="{{ "icon/icon.svg"  | relURL }}"
                         class="size-7 sm:size-5 shrink-0"
                     />
                     <span class="hidden sm:block">Home</span>
@@ -21,7 +21,7 @@
                 <a>Writing</a>
             </li>
             <li class="shrink-0">
-                <a>Clips</a>
+                <a href="{{ "/clips" | relURL }}">Clips</a>
             </li>
         </ul>
     </nav>

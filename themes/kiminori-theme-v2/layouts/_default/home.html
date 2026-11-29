@@ -122,13 +122,13 @@
     <div class="mt-48 flex w-full flex-col items-center">
         <div class="mb-12 flex w-full max-w-2xl items-center gap-2">
             <h2 class="text-xl font-medium">Projects</h2>
-            <a
+            <div
                 class="flex items-center justify-center rounded-full bg-gray-100 px-2 py-0.5 text-xs"
             >
                 <span
                     >{{ (where site.RegularPages "Section" "projects") | len }}</span
                 >
-            </a>
+            </div>
             <a
                 class="ml-auto flex cursor-pointer items-center justify-center gap-1 rounded-full border border-gray-200 py-2 pr-3 pl-4 text-sm hover:bg-gray-50"
             >
@@ -188,13 +188,13 @@
     <div class="mt-48 flex w-full flex-col items-center">
         <div class="mb-12 flex w-full max-w-2xl items-center gap-2">
             <h2 class="text-xl font-medium">Writing</h2>
-            <a
+            <div
                 class="flex items-center justify-center rounded-full bg-gray-100 px-2 py-0.5 text-xs"
             >
                 <span
                     >{{ (where site.RegularPages "Section" "writing") | len }}</span
                 >
-            </a>
+            </div>
             <a
                 class="ml-auto flex cursor-pointer items-center justify-center gap-1 rounded-full border border-gray-200 py-2 pr-3 pl-4 text-sm hover:bg-gray-50"
             >
@@ -234,15 +234,16 @@
     <div class="mt-48 flex w-full flex-col items-center">
         <div class="mb-12 flex w-full max-w-2xl items-center gap-2">
             <h2 class="text-xl font-medium">Clips</h2>
-            <a
+            <div
                 class="flex items-center justify-center rounded-full bg-gray-100 px-2 py-0.5 text-xs"
             >
                 <span
                     >{{ (where site.RegularPages "Section" "clips") | len }}</span
                 >
-            </a>
+            </div>
             <a
                 class="ml-auto flex cursor-pointer items-center justify-center gap-1 rounded-full border border-gray-200 py-2 pr-3 pl-4 text-sm hover:bg-gray-50"
+                href="{{ "/clips" | relURL }}"
             >
                 <span>All</span>
                 <svg
@@ -263,7 +264,7 @@
         >
             {{ range (where site.RegularPages "Section" "clips") | collections.Shuffle | first 25 }}
                 <a
-                    class="w-64 shrink-0 drop-shadow-sm drop-shadow-gray-200 bg-white rounded-xl"
+                    class="w-64 shrink-0 drop-shadow-sm drop-shadow-gray-200 rounded-xl"
                     {{ with .Params.link }}
                         href="{{ htmlUnescape . }}" target="_blank"
                     {{ end }}
@@ -274,7 +275,7 @@
                     {{ end }}
                     <img
                         src="{{ htmlUnescape $image }}"
-                        class="block aspect-video rounded-t-xl object-cover"
+                        class="block aspect-video rounded-t-xl object-cover bg-white"
                     />
                     <div class="rounded-b-xl bg-white p-3">
                         <h2 class="line-clamp-1 text-xs">

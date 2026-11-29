@@ -9,7 +9,13 @@
             {{ partial "head/css.html" . }}
         {{ end }}
     </head>
-    <body class="px-8">
+    <body
+        {{ if eq .RelPermalink "/clips/" }}
+            class="px-8 bg-gray-100"
+        {{ else }}
+            class="px-8"
+        {{ end }}
+    >
         <header>
             {{ partial "header.html" . }}
         </header>
@@ -20,5 +26,10 @@
             {{ partial "footer.html" . }}
         </footer>
     </body>
-    <script src="js/home-clips.js?v=3"></script>
+    {{ if .IsHome }}
+        <script src="js/home-clips.js"></script>
+    {{ end }}
+    {{ if eq .RelPermalink "/clips/" }}
+        <script src="{{ "js/clips.js" | relURL }}"></script>
+    {{ end }}
 </html>

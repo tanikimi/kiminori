@@ -35,3 +35,55 @@ body {
   left: 0;
   will-change: transform;
 }
+
+/* Clips tag filter */
+[data-tag-filter="Gourmet"],
+[data-tag-trigger][data-active-tag="Gourmet"],
+[data-tag-option="Gourmet"] {
+  --tag-filter-bg: var(--color-yellow-100);
+}
+[data-tag-filter="Music"],
+[data-tag-trigger][data-active-tag="Music"],
+[data-tag-option="Music"] {
+  --tag-filter-bg: var(--color-red-100);
+}
+[data-tag-filter="Favorite"],
+[data-tag-trigger][data-active-tag="Favorite"],
+[data-tag-option="Favorite"] {
+  --tag-filter-bg: var(--color-green-100);
+}
+[data-tag-filter="Idea"],
+[data-tag-trigger][data-active-tag="Idea"],
+[data-tag-option="Idea"] {
+  --tag-filter-bg: var(--color-blue-100);
+}
+[data-tag-filter][aria-pressed="true"],
+[data-tag-trigger][data-active-tag]:not([data-active-tag=""]),
+[data-tag-option][aria-selected="true"] {
+  background-color: var(--tag-filter-bg, var(--color-gray-100));
+}
+[data-tag-filter="Gourmet"][aria-pressed="true"] svg {
+  fill: #eab308;
+}
+[data-tag-filter="Music"][aria-pressed="true"] svg {
+  fill: #ef4444;
+}
+[data-tag-filter="Favorite"][aria-pressed="true"] svg {
+  fill: #22c55e;
+}
+[data-tag-filter="Idea"][aria-pressed="true"] svg {
+  fill: #3b82f6;
+}
+
+[data-tag-trigger] [data-tag-chevron] {
+  transition: rotate 0.15s ease;
+}
+[data-tag-trigger][aria-expanded="true"] [data-tag-chevron] {
+  rotate: 180deg;
+}
+[data-tag-option] [data-tag-check] {
+  visibility: hidden;
+}
+[data-tag-option][aria-selected="true"] [data-tag-check] {
+  visibility: visible;
+}

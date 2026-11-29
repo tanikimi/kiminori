@@ -1,0 +1,170 @@
+{{ define "main" }}
+    <div class="mt-32 flex w-full flex-col items-center">
+        <div class="w-full max-w-2xl">
+            <div class="flex w-full max-w-2xl items-center gap-2">
+                <h2 class="text-xl font-medium">Clips</h2>
+                <div
+                    class="flex items-center justify-center rounded-full bg-white px-2 py-0.5 text-xs"
+                >
+                    <span>120</span>
+                </div>
+            </div>
+            <div class="mt-6 flex gap-2">
+                <button
+                    type="button"
+                    data-tag-filter="Gourmet"
+                    aria-pressed="false"
+                    class="flex cursor-pointer items-center justify-center gap-1 rounded-full shrink-0 h-9 w-9 sm:w-fit sm:h-fit sm:py-2 sm:pr-4 sm:pl-3 bg-white text-sm hover:bg-yellow-50"
+                >
+                    <svg
+                        class="size-4 fill-yellow-400"
+                        xmlns="http://www.w3.org/2000/svg"
+                        viewBox="0 0 24 24"
+                        fill=""
+                    >
+                        <path
+                            d="M21 2V22H19V14H16V7C16 4.23858 18.2386 2 21 2ZM9 13.9V22H7V13.9C4.71776 13.4367 3 11.419 3 9V3H5V10H7V3H9V10H11V3H13V9C13 11.419 11.2822 13.4367 9 13.9Z"
+                        ></path>
+                    </svg>
+                    <span class="sm:block hidden">Gourmet</span>
+                </button>
+                <button
+                    type="button"
+                    data-tag-filter="Music"
+                    aria-pressed="false"
+                    class="flex cursor-pointer items-center justify-center gap-1 rounded-full shrink-0 h-9 w-9 sm:w-fit sm:h-fit sm:py-2 sm:pr-4 sm:pl-3 bg-white text-sm hover:bg-red-50"
+                >
+                    <svg
+                        class="size-4 fill-red-400"
+                        xmlns="http://www.w3.org/2000/svg"
+                        viewBox="0 0 24 24"
+                        fill=""
+                    >
+                        <path
+                            d="M20 3V17C20 19.2091 18.2091 21 16 21C13.7909 21 12 19.2091 12 17C12 14.7909 13.7909 13 16 13C16.7286 13 17.4117 13.1948 18 13.5351V6H9V17C9 19.2091 7.20914 21 5 21C2.79086 21 1 19.2091 1 17C1 14.7909 2.79086 13 5 13C5.72857 13 6.41165 13.1948 7 13.5351V3H20Z"
+                        ></path>
+                    </svg>
+                    <span class="sm:block hidden">Music</span>
+                </button>
+                <button
+                    type="button"
+                    data-tag-filter="Favorite"
+                    aria-pressed="false"
+                    class="flex cursor-pointer items-center justify-center gap-1 rounded-full shrink-0 h-9 w-9 sm:w-fit sm:h-fit sm:py-2 sm:pr-4 sm:pl-3 bg-white text-sm hover:bg-green-50"
+                >
+                    <svg
+                        class="size-4 fill-green-400"
+                        xmlns="http://www.w3.org/2000/svg"
+                        viewBox="0 0 24 24"
+                        fill=""
+                    >
+                        <path
+                            d="M2 8.5C2 5.46243 4.46243 3 7.5 3C9.36016 3 11.0046 3.92345 12 5.33692C12.9954 3.92345 14.6398 3 16.5 3C19.5376 3 22 5.46243 22 8.5C22 16 11.9999 21.4852 11.9999 21.4852C11.9999 21.4852 2 16 2 8.5Z"
+                        ></path>
+                    </svg>
+                    <span class="sm:block hidden">Favorite</span>
+                </button>
+                <button
+                    type="button"
+                    data-tag-filter="Idea"
+                    aria-pressed="false"
+                    class="flex cursor-pointer items-center justify-center gap-1 rounded-full shrink-0 h-9 w-9 sm:w-fit sm:h-fit sm:py-2 sm:pr-4 sm:pl-3 bg-white text-sm hover:bg-blue-50"
+                >
+                    <svg
+                        class="size-4 fill-blue-400"
+                        xmlns="http://www.w3.org/2000/svg"
+                        viewBox="0 0 24 24"
+                        fill=""
+                    >
+                        <path
+                            d="M11 18H7.94101C7.64391 16.7274 6.30412 15.6857 5.75395 14.9992C4.65645 13.6297 4 11.8915 4 10C4 5.58172 7.58172 2 12 2C16.4183 2 20 5.58172 20 10C20 11.8925 19.3428 13.6315 18.2443 15.0014C17.6944 15.687 16.3558 16.7276 16.059 18H13V13H11V18ZM16 20V21C16 22.1046 15.1046 23 14 23H10C8.89543 23 8 22.1046 8 21V20H16Z"
+                        ></path>
+                    </svg>
+                    <span class="sm:block hidden">Idea</span>
+                </button>
+                <label
+                    class="mr-1 ml-auto inline-flex cursor-pointer items-center gap-4"
+                >
+                    <svg
+                        class="size-5 fill-gray-600"
+                        xmlns="http://www.w3.org/2000/svg"
+                        viewBox="0 0 24 24"
+                        fill=""
+                    >
+                        <path
+                            d="M15 14L14.8834 14.0067C14.4243 14.0601 14.0601 14.4243 14.0067 14.8834L14 15V21H3.99826C3.44694 21 3 20.5551 3 20.0066V3.9934C3 3.44476 3.44495 3 3.9934 3H20.0066C20.5552 3 21 3.44749 21 3.9985V14H15ZM21 16L16 20.997V16H21Z"
+                        ></path>
+                    </svg>
+                    <input
+                        id="memo-toggle"
+                        type="checkbox"
+                        class="relative h-5 w-9 shrink-0 cursor-pointer appearance-none rounded-full bg-gray-300 transition-colors after:absolute after:top-0.5 after:left-0.5 after:size-4 after:rounded-full after:bg-white after:transition-transform checked:bg-gray-800 checked:after:translate-x-4"
+                        checked
+                    />
+                </label>
+            </div>
+            <div class="mt-12 grid grid-cols-1 sm:grid-cols-2 gap-8">
+                {{ range (where site.RegularPages "Section" "clips") }}
+                    <div
+                        data-clip-card
+                        data-tag="{{ .Params.tag }}"
+                        class="sm:nth-[4n]:[&_.memo]:-rotate-1 sm:nth-[4n+1]:[&_.memo]:-rotate-1 sm:nth-[4n+2]:[&_.memo]:rotate-1 sm:nth-[4n+3]:[&_.memo]:rotate-1 even:[&_.memo]:rotate-1 odd:[&_.memo]:-rotate-1"
+                    >
+                        <a
+                            class="shrink-0 drop-shadow-sm drop-shadow-gray-200 rounded-xl"
+                            {{ with .Params.link }}
+                                href="{{ htmlUnescape . }}" target="_blank"
+                            {{ end }}
+                            target="_blank"
+                        >
+                            {{ $image := printf "/clips/img/%s" .Params.image }}
+                            {{ if eq $image "/clips/img/" }}
+                                {{ $image = .Params.ogimage }}
+                            {{ end }}
+                            <img
+                                src="{{ htmlUnescape $image }}"
+                                class="block aspect-video rounded-t-xl object-cover bg-white"
+                            />
+                            <div class="rounded-b-xl bg-white p-3">
+                                <h2 class="line-clamp-1 text-xs">
+                                    {{ .Title }}
+                                </h2>
+                                {{ $domain := .Params.sub }}
+                                {{ if not $domain }}
+                                    {{ $url := urls.Parse .Params.link }}
+                                    {{ $domain = strings.TrimPrefix "www." $url.Hostname }}
+                                {{ end }}
+                                <span class="text-xs text-gray-400"
+                                    >{{ $domain }}</span
+                                >
+                            </div>
+                        </a>
+                        {{ $color := "" }}
+                        {{ if eq .Params.tag "Gourmet" }}
+                            {{ $color = "bg-yellow-100" }}
+                        {{ else if eq .Params.tag "Music" }}
+                            {{ $color = "bg-red-100" }}
+                        {{ else if eq .Params.tag "Favorite" }}
+                            {{ $color = "bg-green-100" }}
+                        {{ else }}
+                            {{ $color = "bg-blue-100" }}
+                        {{ end }}
+                        <div
+                            class="memo mx-4 -mt-2 p-4 drop-shadow-sm drop-shadow-gray-200 {{ $color }}"
+                        >
+                            <p
+                                class="text-xs leading-relaxed font-light text-gray-800"
+                            >
+                                {{ .Content | plainify }}
+                            </p>
+                            <time
+                                class="mt-2 block font-mono text-[10px] text-gray-400"
+                                >{{ .Date.Format "2006-01-02" }}</time
+                            >
+                        </div>
+                    </div>
+                {{ end }}
+            </div>
+        </div>
+    </div>
+{{ end }}
