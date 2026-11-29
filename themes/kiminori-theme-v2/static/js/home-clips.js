@@ -5,7 +5,6 @@
     const INERTIA_STOP_SPEED = 35; // px / second（これ以下で自動スクロールに戻す）
     const INERTIA_MAX_SPEED = 1200; // px / second
     const CLICK_DRAG_THRESHOLD = 8; // px（これ以上動いたらドラッグ、未満ならクリック）
-    const OFFSCREEN_MARGIN = 80; // px（折り返しを画面外で行うための余白）
     const ROTATION_DEG = 12;
     const ROTATION = (ROTATION_DEG * Math.PI) / 180;
     const COS = Math.cos(ROTATION);
@@ -62,9 +61,9 @@
             const gap = Number.isFinite(gapValue) ? gapValue : 16;
             const pitch = cardWidth + gap;
             const count = cards.length;
-            const perRow = Math.ceil(count / 2);
-            const rowLength = perRow * pitch;
-            const loopLength = rowLength * 2;
+            // 枚数の偶奇に関わらず、位相が常に pitch 間隔で均等に並ぶようにする
+            const loopLength = count * pitch;
+            const rowLength = loopLength / 2;
 
             const maxHeight = cards.reduce((height, card) => Math.max(height, card.offsetHeight), 0);
             const rowGapValue = parseFloat(getComputedStyle(stage).getPropertyValue("--clip-row-gap"));
@@ -81,15 +80,14 @@
             const topLaneCenterY = offsetY + maxHeight / 2;
             const bottomLaneCenterY = offsetY + maxHeight + rowGap + maxHeight / 2;
 
-            // 折り返し位置は必ずカード全体がステージの外に出るようにする
-            const exitX = Math.min(-(cardWidth + OFFSCREEN_MARGIN), stageWidth - rowLength);
+            // 折り返しはカード全体がステージの外に出る位置で行い、左右の余白を均等にする
+            const exitX = (stageWidth - rowLength - cardWidth) / 2;
             const enterX = exitX + rowLength;
 
             metrics = {
                 cardWidth,
                 pitch,
                 count,
-                perRow,
                 rowLength,
                 loopLength,
                 exitX,
