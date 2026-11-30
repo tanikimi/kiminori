@@ -36,6 +36,51 @@ body {
   will-change: transform;
 }
 
+/* Copy Link ボタンのアイコン切り替え */
+.copy-icon {
+  position: relative;
+  display: inline-block;
+  width: 1rem;
+  height: 1rem;
+  flex-shrink: 0;
+}
+
+.copy-icon img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  transition:
+    opacity 120ms ease-out,
+    filter 120ms ease-out;
+}
+
+.copy-icon__copy {
+  opacity: 1;
+  filter: blur(0);
+}
+
+.copy-icon__check {
+  opacity: 0;
+  filter: blur(4px);
+}
+
+.copy-icon[data-copied="true"] .copy-icon__copy {
+  opacity: 0;
+  filter: blur(4px);
+}
+
+.copy-icon[data-copied="true"] .copy-icon__check {
+  opacity: 1;
+  filter: blur(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .copy-icon img {
+    transition: none;
+  }
+}
+
 /* Clips tag filter */
 [data-tag-filter="Gourmet"],
 [data-tag-trigger][data-active-tag="Gourmet"],

@@ -12,13 +12,17 @@ const syncTagFilter = () => {
   });
 
   clipCards.forEach((card) => {
-    card.classList.toggle("hidden", activeTag !== null && card.dataset.tag !== activeTag);
+    card.classList.toggle(
+      "hidden",
+      activeTag !== null && card.dataset.tag !== activeTag,
+    );
   });
 };
 
 tagFilters.forEach((filter) => {
   filter.addEventListener("click", () => {
-    activeTag = activeTag === filter.dataset.tagFilter ? null : filter.dataset.tagFilter;
+    activeTag =
+      activeTag === filter.dataset.tagFilter ? null : filter.dataset.tagFilter;
     syncTagFilter();
   });
 });

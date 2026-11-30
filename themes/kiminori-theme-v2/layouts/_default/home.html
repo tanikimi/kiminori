@@ -18,7 +18,7 @@
             <p class="mt-4">
                 <span class="mr-0.5">I enjoy various hobbies such as</span>
                 <a
-                    class="-mr-0.5 whitespace-nowrap text-black group cursor-pointer"
+                    class="group -mr-0.5 cursor-pointer whitespace-nowrap text-black"
                 >
                     <svg
                         class="-mt-0.5 inline-block size-4 fill-yellow-400"
@@ -37,7 +37,7 @@
                 </a>
                 <span>,</span>
                 <a
-                    class="-mr-0.5 whitespace-nowrap text-black group cursor-pointer"
+                    class="group -mr-0.5 cursor-pointer whitespace-nowrap text-black"
                 >
                     <svg
                         class="-mt-0.5 inline-block size-4 fill-red-400"
@@ -57,7 +57,7 @@
             <p class="mt-4">
                 <span class="mr-0.5">You can also find me on</span>
                 <a
-                    class="whitespace-nowrap text-black group cursor-pointer"
+                    class="group cursor-pointer whitespace-nowrap text-black"
                     href="https://x.com/kiminori_me"
                     target="_blank"
                 >
@@ -79,7 +79,7 @@
                 </a>
                 <span class="mr-0.5">and</span>
                 <a
-                    class="-mr-0.5 whitespace-nowrap text-black group cursor-pointer"
+                    class="group -mr-0.5 cursor-pointer whitespace-nowrap text-black"
                 >
                     <img
                         src="icon/instagram.svg"
@@ -92,7 +92,7 @@
                 </a>
                 <span class="mr-0.5">. Some of my work is on</span>
                 <a
-                    class="-mr-0.5 whitespace-nowrap text-black group cursor-pointer"
+                    class="group -mr-0.5 cursor-pointer whitespace-nowrap text-black"
                 >
                     <img
                         src="icon/github.svg"
@@ -108,7 +108,7 @@
                     me at</span
                 >
                 <a
-                    class="-mr-0.5 whitespace-nowrap text-black cursor-pointer group"
+                    class="group -mr-0.5 cursor-pointer whitespace-nowrap text-black"
                 >
                     <img src="icon/mail.svg" class="-mt-0.5 inline-block h-4" />
                     <span
@@ -267,7 +267,7 @@
         >
             {{ range (where site.RegularPages "Section" "clips") | collections.Shuffle | first 25 }}
                 <a
-                    class="w-64 shrink-0 drop-shadow-sm drop-shadow-gray-200 rounded-xl"
+                    class="w-64 shrink-0 rounded-xl drop-shadow-sm drop-shadow-gray-200"
                     {{ with .Params.link }}
                         href="{{ htmlUnescape . }}" target="_blank"
                     {{ end }}
@@ -278,7 +278,7 @@
                     {{ end }}
                     <img
                         src="{{ htmlUnescape $image }}"
-                        class="block aspect-video rounded-t-xl object-cover bg-white"
+                        class="block aspect-video rounded-t-xl bg-white object-cover"
                     />
                     <div class="rounded-b-xl bg-white p-3">
                         <h2 class="line-clamp-1 text-xs">
