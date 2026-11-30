@@ -1,0 +1,37 @@
+{{ define "main" }}
+    <div class="mt-32 flex w-full flex-col items-center">
+        <div class="w-full max-w-2xl">
+            <div class="flex w-full max-w-2xl items-center gap-2">
+                <h2 class="text-xl font-medium">Writing</h2>
+                <div
+                    class="flex items-center justify-center rounded-full bg-gray-100 px-2 py-0.5 text-xs"
+                >
+                    <span>{{ .Pages | len }}</span>
+                </div>
+            </div>
+            {{ range .Pages.GroupByDate "2006" }}
+                <h2 class="mt-12 text-lg font-medium text-gray-400">
+                    {{ .Key }}
+                </h2>
+                <div class="mt-8 flex w-full max-w-2xl flex-col gap-6">
+                    {{ range .Pages }}
+                        <article>
+                            <a
+                                class="flex flex-col justify-center gap-2 sm:w-full sm:flex-row sm:items-center sm:gap-4"
+                                href="{{ .RelPermalink }}"
+                            >
+                                <h2 class="min-w-0 truncate">{{ .Title }}</h2>
+                                <div
+                                    class="hidden flex-1 border-t-2 border-dotted border-gray-200 sm:block"
+                                ></div>
+                                <span class="shrink-0 text-xs text-gray-400"
+                                    >{{ .Date.Format "2006-01-02" }}</span
+                                >
+                            </a>
+                        </article>
+                    {{ end }}
+                </div>
+            {{ end }}
+        </div>
+    </div>
+{{ end }}
