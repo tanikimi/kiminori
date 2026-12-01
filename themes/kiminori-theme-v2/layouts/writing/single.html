@@ -1,0 +1,96 @@
+{{ define "main" }}
+    <div class="mt-40 flex w-full flex-col items-center">
+        <div class="flex w-full max-w-2xl flex-col justify-center">
+            <!-- 記事情報 -->
+            <div class="flex w-full flex-col items-center gap-6">
+                <time class="inline-block text-sm text-gray-400"
+                    >{{ .Date.Format "2006-01-02" }}</time
+                >
+                <h1 class="text-xl font-medium">
+                    {{ .Title }}
+                </h1>
+                <ul class="flex gap-4 text-sm text-gray-400 underline">
+                    {{ with .GetTerms "tags" }}
+                        {{ range . }}
+                            <li>
+                                <a href="{{ .RelPermalink }}"
+                                    >#{{ .LinkTitle }}</a
+                                >
+                            </li>
+                        {{ end }}
+                    {{ end }}
+                </ul>
+            </div>
+            <!-- 記事本文 -->
+            <div
+                class="mt-20 leading-relaxed [&_.chroma]:overflow-scroll [&_.chroma]:rounded-xl [&_.chroma]:p-6 [&_.chroma>code]:block [&_.chroma>code]:w-max [&_.chroma>code]:min-w-full [&_.highlight]:py-8 [&_.highlight]:text-sm [&_h2]:mt-20 [&_h2]:mb-6 [&_h2]:text-xl [&_h2]:font-medium [&_h3]:mt-8 [&_h3]:mb-3 [&_h3]:text-xl [&_h3]:font-medium [&_p]:font-light"
+            >
+                {{ .Content }}
+            </div>
+
+            <!-- 記事下部 -->
+            <div class="mt-24 flex justify-center gap-4">
+                <a
+                    class="flex cursor-pointer items-center gap-2 rounded-full border border-gray-200 py-2 pr-4 pl-3 hover:bg-gray-50"
+                >
+                    <svg
+                        class="size-4"
+                        xmlns="http://www.w3.org/2000/svg"
+                        viewBox="0 0 24 24"
+                        fill=""
+                    >
+                        <path
+                            d="M22.2125 5.65605C21.4491 5.99375 20.6395 6.21555 19.8106 6.31411C20.6839 5.79132 21.3374 4.9689 21.6493 4.00005C20.8287 4.48761 19.9305 4.83077 18.9938 5.01461C18.2031 4.17106 17.098 3.69303 15.9418 3.69434C13.6326 3.69434 11.7597 5.56661 11.7597 7.87683C11.7597 8.20458 11.7973 8.52242 11.8676 8.82909C8.39047 8.65404 5.31007 6.99005 3.24678 4.45941C2.87529 5.09767 2.68005 5.82318 2.68104 6.56167C2.68104 8.01259 3.4196 9.29324 4.54149 10.043C3.87737 10.022 3.22788 9.84264 2.64718 9.51973C2.64654 9.5373 2.64654 9.55487 2.64654 9.57148C2.64654 11.5984 4.08819 13.2892 6.00199 13.6731C5.6428 13.7703 5.27232 13.8194 4.90022 13.8191C4.62997 13.8191 4.36771 13.7942 4.11279 13.7453C4.64531 15.4065 6.18886 16.6159 8.0196 16.6491C6.53813 17.8118 4.70869 18.4426 2.82543 18.4399C2.49212 18.4402 2.15909 18.4205 1.82812 18.3811C3.74004 19.6102 5.96552 20.2625 8.23842 20.2601C15.9316 20.2601 20.138 13.8875 20.138 8.36111C20.138 8.1803 20.1336 7.99886 20.1256 7.81997C20.9443 7.22845 21.651 6.49567 22.2125 5.65605Z"
+                        ></path>
+                    </svg>
+
+                    <span class="text-sm">Tweet</span>
+                </a>
+                <button
+                    type="button"
+                    data-copy-link
+                    data-url="https://kiminori.me/single"
+                    class="flex cursor-pointer items-center gap-2 rounded-full border border-gray-200 py-2 pr-4 pl-3 hover:bg-gray-50"
+                >
+                    <span class="copy-icon" data-copy-icon aria-hidden="true">
+                        <svg
+                            class="copy-icon__copy size-4"
+                            xmlns="http://www.w3.org/2000/svg"
+                            viewBox="0 0 24 24"
+                            fill=""
+                        >
+                            <path
+                                d="M6.9998 6V3C6.9998 2.44772 7.44752 2 7.9998 2H19.9998C20.5521 2 20.9998 2.44772 20.9998 3V17C20.9998 17.5523 20.5521 18 19.9998 18H16.9998V20.9991C16.9998 21.5519 16.5499 22 15.993 22H4.00666C3.45059 22 3 21.5554 3 20.9991L3.0026 7.00087C3.0027 6.44811 3.45264 6 4.00942 6H6.9998ZM5.00242 8L5.00019 20H14.9998V8H5.00242ZM8.9998 6H16.9998V16H18.9998V4H8.9998V6Z"
+                            ></path>
+                        </svg>
+                        <svg
+                            class="copy-icon__check size-4"
+                            xmlns="http://www.w3.org/2000/svg"
+                            viewBox="0 0 24 24"
+                            fill=""
+                        >
+                            <path
+                                d="M9.9997 15.1709L19.1921 5.97852L20.6063 7.39273L9.9997 17.9993L3.63574 11.6354L5.04996 10.2212L9.9997 15.1709Z"
+                            ></path>
+                        </svg>
+                    </span>
+                    <span class="text-sm">Copy Link</span>
+                </button>
+                <a
+                    class="flex cursor-pointer items-center gap-2 rounded-full border border-gray-200 py-2 pr-4 pl-3 hover:bg-gray-50"
+                >
+                    <svg
+                        class="size-4"
+                        xmlns="http://www.w3.org/2000/svg"
+                        viewBox="0 0 24 24"
+                    >
+                        <path
+                            d="M3 3C12.9411 3 21 11.0589 21 21H18C18 12.7157 11.2843 6 3 6V3ZM3 10C9.07513 10 14 14.9249 14 21H11C11 16.5817 7.41828 13 3 13V10ZM3 17C5.20914 17 7 18.7909 7 21H3V17Z"
+                        ></path>
+                    </svg>
+                    <span class="text-sm">RSS</span>
+                </a>
+            </div>
+        </div>
+    </div>
+{{ end }}

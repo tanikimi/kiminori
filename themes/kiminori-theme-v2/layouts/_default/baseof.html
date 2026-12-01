@@ -32,4 +32,7 @@
     {{ if eq .RelPermalink "/clips/" }}
         <script src="{{ "js/clips.js" | relURL }}"></script>
     {{ end }}
+    {{ if .HasShortcode "slider" }}
+        <script src="{{ "js/slider.js" | relURL }}"></script>
+    {{ end }}
 </html>

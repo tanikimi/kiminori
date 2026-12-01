@@ -1,0 +1,110 @@
+{{- /*
+    使い方: slider ショートコードにフォルダ名を渡す（例: "slide1"）
+    記事バンドル直下の img/slide1/ 内の画像を、ファイル名順に表示する。
+    */
+-}}
+{{- $folder := or (.Get "folder") (.Get 0) -}}
+{{- with $folder -}}
+    {{- $page := $.Page -}}
+    {{- $resources := $page.Resources.Match (printf "img/%s/*" .) -}}
+    {{- $images := slice -}}
+    {{- range $resources -}}
+        {{- if and (eq .MediaType.MainType "image") (ne .MediaType.SubType "svg") -}}
+            {{- $images = $images | append . -}}
+        {{- end -}}
+    {{- end -}}
+    {{- $images = sort $images "Name" -}}
+    {{- if $images -}}
+        {{- $minRatio := 999.0 -}}
+        {{- range $images -}}
+            {{- $minRatio = math.Min $minRatio (div (float .Width) (float .Height)) -}}
+        {{- end -}}
+        {{- $ratio := math.Max 1.333333 $minRatio -}}
+        {{- $total := len $images -}}
+        <div
+            class="my-8"
+            data-slider
+            role="region"
+            aria-roledescription="カルーセル"
+            aria-label="{{ $page.Title }}の画像"
+        >
+            <div
+                class="relative w-full overflow-hidden rounded-t-xl bg-gray-100"
+                style="aspect-ratio: {{ $ratio }};"
+            >
+                <div
+                    class="flex h-full cursor-grab snap-x snap-mandatory scrollbar-none overflow-x-auto overflow-y-hidden overscroll-x-contain select-none active:cursor-grabbing [&::-webkit-scrollbar]:hidden"
+                    data-slider-track
+                    tabindex="0"
+                >
+                    {{- range $i, $image := $images -}}
+                        {{- $webp := $image.Resize "1600x webp q85" -}}
+                        <div
+                            class="flex h-full w-full shrink-0 snap-start items-center justify-center"
+                        >
+                            <img
+                                class="max-h-full max-w-full object-contain"
+                                src="{{ $webp.RelPermalink }}"
+                                width="{{ $webp.Width }}"
+                                height="{{ $webp.Height }}"
+                                alt="{{ $page.Title }} {{ add $i 1 }}"
+                                loading="lazy"
+                                decoding="async"
+                                draggable="false"
+                            />
+                        </div>
+                    {{- end -}}
+                </div>
+            </div>
+            <div class="flex items-center gap-4 rounded-b-xl bg-gray-100 p-2">
+                <button
+                    type="button"
+                    class="flex size-6 cursor-pointer items-center justify-center text-gray-500 disabled:pointer-events-none disabled:text-gray-300"
+                    data-slider-prev
+                    aria-label="前へ"
+                >
+                    <svg
+                        class="size-5"
+                        xmlns="http://www.w3.org/2000/svg"
+                        viewBox="0 0 24 24"
+                        fill="currentColor"
+                        aria-hidden="true"
+                    >
+                        <path
+                            d="M15.41 7.41 14 6l-6 6 6 6 1.41-1.41L10.83 12z"
+                        ></path>
+                    </svg>
+                </button>
+                <button
+                    type="button"
+                    class="flex size-6 cursor-pointer items-center justify-center text-gray-500 disabled:pointer-events-none disabled:text-gray-300"
+                    data-slider-next
+                    aria-label="次へ"
+                >
+                    <svg
+                        class="size-5"
+                        xmlns="http://www.w3.org/2000/svg"
+                        viewBox="0 0 24 24"
+                        fill="currentColor"
+                        aria-hidden="true"
+                    >
+                        <path
+                            d="M8.59 16.59 10 18l6-6-6-6-1.41 1.41L13.17 12z"
+                        ></path>
+                    </svg>
+                </button>
+                <div
+                    class="mr-2 ml-auto text-center text-xs text-gray-400 tabular-nums"
+                    data-slider-counter
+                    aria-live="polite"
+                >
+                    {{ printf "1 / %d" $total }}
+                </div>
+            </div>
+        </div>
+    {{- else -}}
+        {{- warnf "slider: %q に画像が見つかりません (%s)" (printf "img/%s/*" .) $page.Path -}}
+    {{- end -}}
+{{- else -}}
+    {{- warnf "slider: フォルダ名を指定してください (%s)" .Position -}}
+{{- end -}}

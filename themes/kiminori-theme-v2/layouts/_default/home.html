@@ -267,7 +267,7 @@
         >
             {{ range (where site.RegularPages "Section" "clips") | collections.Shuffle | first 25 }}
                 <a
-                    class="w-64 shrink-0 rounded-xl drop-shadow-sm drop-shadow-gray-200"
+                    class="block w-64 shrink-0 rounded-xl bg-white drop-shadow-sm drop-shadow-gray-200"
                     {{ with .Params.link }}
                         href="{{ htmlUnescape . }}" target="_blank"
                     {{ end }}
@@ -278,9 +278,9 @@
                     {{ end }}
                     <img
                         src="{{ htmlUnescape $image }}"
-                        class="block aspect-video rounded-t-xl bg-white object-cover"
+                        class="block aspect-video rounded-t-xl object-cover"
                     />
-                    <div class="rounded-b-xl bg-white p-3">
+                    <div class="rounded-b-xl p-3">
                         <h2 class="line-clamp-1 text-xs">
                             {{ .Title }}
                         </h2>

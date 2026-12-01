@@ -1,0 +1,19 @@
+{{ $url := .Get "url" }}
+<a
+    class="my-8 block w-80 shrink-0 rounded-xl bg-white drop-shadow-sm drop-shadow-gray-200"
+    href="{{ $url }}"
+    target="_blank"
+>
+    <img
+        src="{{ .Get "image" }}"
+        class="block aspect-video rounded-t-xl object-cover"
+    />
+    <div class="rounded-b-xl p-3">
+        <span class="line-clamp-1 text-xs">
+            {{ .Get "title" }}
+        </span>
+        {{ $parse_url := urls.Parse $url }}
+        {{ $domain := strings.TrimPrefix "www." $parse_url.Hostname }}
+        <span class="text-xs text-gray-400">{{ $domain }}</span>
+    </div>
+</a>

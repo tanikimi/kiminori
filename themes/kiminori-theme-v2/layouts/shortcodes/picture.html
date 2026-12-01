@@ -1,0 +1,11 @@
+{{ $original := .Page.Resources.GetMatch (printf "img/%s" (.Get "file")) }}
+{{ $img := $original.Resize "1920x" }}
+{{ $webp := $img.Process "webp" }}
+<picture>
+    <source srcset="{{ $webp.RelPermalink }}" />
+    <img
+        class="my-8 rounded-xl"
+        src="{{ $img.RelPermalink }}"
+        alt="{{ .Get "alt" }}"
+    />
+</picture>
