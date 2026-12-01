@@ -49,3 +49,5 @@ date = 2026-11-17
 {{< picture file="sample.jpg" >}}
 
 {{< slider "slide1" >}}
+
+{{< slider "slide2" >}}
