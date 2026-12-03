@@ -16,15 +16,17 @@
             class="px-8"
         {{ end }}
     >
-        <header>
-            {{ partial "header.html" . }}
-        </header>
-        <main>
-            {{ block "main" . }}{{ end }}
-        </main>
-        <footer>
-            {{ partial "footer.html" . }}
-        </footer>
+        <div class="flex min-h-dvh flex-col">
+            <header>
+                {{ partial "header.html" . }}
+            </header>
+            <main>
+                {{ block "main" . }}{{ end }}
+            </main>
+            <footer class="mt-auto">
+                {{ partial "footer.html" . }}
+            </footer>
+        </div>
     </body>
     {{ if .IsHome }}
         <script src="js/home-clips.js"></script>
@@ -34,5 +36,8 @@
     {{ end }}
     {{ if .HasShortcode "slider" }}
         <script src="{{ "js/slider.js" | relURL }}"></script>
+    {{ end }}
+    {{ if or (and (eq .Section "projects") (eq .Kind "page")) (and (eq .Section "writing") (eq .Kind "page")) }}
+        <script src="{{ "js/copy.js" | relURL }}"></script>
     {{ end }}
 </html>

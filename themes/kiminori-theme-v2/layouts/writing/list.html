@@ -1,13 +1,26 @@
 {{ define "main" }}
-    <div class="mt-32 flex w-full flex-col items-center">
+    <div class="mt-24 flex w-full flex-col items-center sm:mt-32">
         <div class="w-full max-w-2xl">
             <div class="flex w-full max-w-2xl items-center gap-2">
-                <h2 class="text-xl font-medium">Writing</h2>
+                <h2 class="text-2xl font-medium">Writing</h2>
                 <div
-                    class="flex items-center justify-center rounded-full bg-gray-100 px-2 py-0.5 text-xs"
+                    class="flex items-center justify-center rounded-full bg-gray-100 px-2 py-0.5 text-sm"
                 >
                     <span>{{ .Pages | len }}</span>
                 </div>
+                <a
+                    class="ml-auto flex size-9 cursor-pointer items-center justify-center gap-2 rounded-full border border-gray-200 hover:bg-gray-50"
+                >
+                    <svg
+                        class="size-4"
+                        xmlns="http://www.w3.org/2000/svg"
+                        viewBox="0 0 24 24"
+                    >
+                        <path
+                            d="M3 3C12.9411 3 21 11.0589 21 21H18C18 12.7157 11.2843 6 3 6V3ZM3 10C9.07513 10 14 14.9249 14 21H11C11 16.5817 7.41828 13 3 13V10ZM3 17C5.20914 17 7 18.7909 7 21H3V17Z"
+                        ></path>
+                    </svg>
+                </a>
             </div>
             {{ range .Pages.GroupByDate "2006" }}
                 <h2 class="mt-12 text-lg font-medium text-gray-400">

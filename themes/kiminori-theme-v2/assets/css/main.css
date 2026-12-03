@@ -45,7 +45,7 @@ body {
   flex-shrink: 0;
 }
 
-.copy-icon img {
+.copy-icon svg {
   position: absolute;
   inset: 0;
   width: 100%;
@@ -76,7 +76,7 @@ body {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .copy-icon img {
+  .copy-icon svg {
     transition: none;
   }
 }

@@ -37,7 +37,7 @@
                     data-slider-track
                 >
                     {{- range $i, $image := $images -}}
-                        {{- $webp := $image.Resize "1600x webp q85" -}}
+                        {{- $webp := $image.Resize "1920x webp" -}}
                         <div
                             class="flex h-full w-full shrink-0 items-center justify-center"
                         >

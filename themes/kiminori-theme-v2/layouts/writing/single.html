@@ -1,6 +1,6 @@
 {{ define "main" }}
-    <div class="mt-40 flex w-full flex-col items-center">
-        <div class="flex w-full max-w-2xl flex-col justify-center">
+    <div class="mt-32 flex w-full flex-col items-center sm:mt-36">
+        <div class="flex w-full max-w-2xl flex-col items-center">
             <!-- 記事情報 -->
             <div class="flex w-full flex-col items-center gap-6">
                 <time class="inline-block text-sm text-gray-400"
@@ -23,13 +23,13 @@
             </div>
             <!-- 記事本文 -->
             <div
-                class="mt-20 leading-relaxed [&_.chroma]:overflow-scroll [&_.chroma]:rounded-xl [&_.chroma]:p-6 [&_.chroma>code]:block [&_.chroma>code]:w-max [&_.chroma>code]:min-w-full [&_.highlight]:py-8 [&_.highlight]:text-sm [&_h2]:mt-20 [&_h2]:mb-6 [&_h2]:text-xl [&_h2]:font-medium [&_h3]:mt-8 [&_h3]:mb-3 [&_h3]:text-xl [&_h3]:font-medium [&_p]:font-light"
+                class="mt-8 w-full max-w-xl leading-relaxed [&_.chroma]:overflow-scroll [&_.chroma]:rounded-xl [&_.chroma]:p-6 [&_.chroma>code]:block [&_.chroma>code]:w-max [&_.chroma>code]:min-w-full [&_.highlight]:py-8 [&_.highlight]:text-sm [&_h2]:mt-20 [&_h2]:mb-6 [&_h2]:text-xl [&_h2]:font-medium [&_h3]:mt-8 [&_h3]:mb-3 [&_h3]:text-xl [&_h3]:font-medium [&_p]:font-light"
             >
                 {{ .Content }}
             </div>
 
             <!-- 記事下部 -->
-            <div class="mt-24 flex justify-center gap-4">
+            <div class="mt-24 flex flex-wrap justify-center gap-4">
                 <a
                     class="flex cursor-pointer items-center gap-2 rounded-full border border-gray-200 py-2 pr-4 pl-3 hover:bg-gray-50"
                 >
@@ -49,7 +49,7 @@
                 <button
                     type="button"
                     data-copy-link
-                    data-url="https://kiminori.me/single"
+                    data-url="{{ .Permalink }}"
                     class="flex cursor-pointer items-center gap-2 rounded-full border border-gray-200 py-2 pr-4 pl-3 hover:bg-gray-50"
                 >
                     <span class="copy-icon" data-copy-icon aria-hidden="true">
@@ -74,22 +74,8 @@
                             ></path>
                         </svg>
                     </span>
-                    <span class="text-sm">Copy Link</span>
+                    <span class="text-sm">Copy</span>
                 </button>
-                <a
-                    class="flex cursor-pointer items-center gap-2 rounded-full border border-gray-200 py-2 pr-4 pl-3 hover:bg-gray-50"
-                >
-                    <svg
-                        class="size-4"
-                        xmlns="http://www.w3.org/2000/svg"
-                        viewBox="0 0 24 24"
-                    >
-                        <path
-                            d="M3 3C12.9411 3 21 11.0589 21 21H18C18 12.7157 11.2843 6 3 6V3ZM3 10C9.07513 10 14 14.9249 14 21H11C11 16.5817 7.41828 13 3 13V10ZM3 17C5.20914 17 7 18.7909 7 21H3V17Z"
-                        ></path>
-                    </svg>
-                    <span class="text-sm">RSS</span>
-                </a>
             </div>
         </div>
     </div>
