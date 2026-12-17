@@ -3,9 +3,7 @@
         <div class="flex w-full max-w-2xl flex-col items-center">
             <!-- 記事情報 -->
             <div class="flex w-full flex-col items-center gap-6">
-                <time class="inline-block text-sm text-gray-400"
-                    >{{ .Date.Format "2006-01-02" }}</time
-                >
+                <time class="inline-block text-sm text-gray-400"></time>
                 <h1 class="text-xl font-medium">
                     {{ .Title }}
                 </h1>
@@ -23,7 +21,7 @@
             </div>
             <!-- 記事本文 -->
             <div
-                class="mt-8 w-full max-w-xl leading-relaxed [&_.chroma]:overflow-scroll [&_.chroma]:rounded-xl [&_.chroma]:p-6 [&_.chroma>code]:block [&_.chroma>code]:w-max [&_.chroma>code]:min-w-full [&_.highlight]:py-8 [&_.highlight]:text-sm [&_h2]:mt-20 [&_h2]:mb-6 [&_h2]:text-xl [&_h2]:font-medium [&_h3]:mt-8 [&_h3]:mb-3 [&_h3]:text-xl [&_h3]:font-medium [&_p]:font-light"
+                class="mt-8 w-full max-w-xl leading-relaxed [&_.chroma]:overflow-scroll [&_.chroma]:rounded-xl [&_.chroma]:p-6 [&_.chroma>code]:block [&_.chroma>code]:w-max [&_.chroma>code]:min-w-full [&_.highlight]:py-8 [&_.highlight]:text-sm [&_a:not(.bloglink)]:font-normal [&_a:not(.bloglink)]:underline [&_a:not(.bloglink)]:decoration-gray-400 [&_h2]:mt-20 [&_h2]:mb-6 [&_h2]:text-xl [&_h2]:font-medium [&_h3]:mt-8 [&_h3]:mb-3 [&_h3]:text-lg [&_h3]:font-medium [&_p]:mt-2 [&_p]:font-light [&_ul]:list-disc [&_ul]:pl-4 [&_ul>li]:pl-1 [&_ul>li]:font-light [&>div:has(>iframe)]:my-6 [&>div:has(>iframe)]:rounded-xl"
             >
                 {{ .Content }}
             </div>

@@ -22,18 +22,19 @@
         {{- $ratio := math.Max 1.333333 $minRatio -}}
         {{- $total := len $images -}}
         <div
-            class="my-8"
+            class="my-8 rounded-xl focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gray-400"
             data-slider
             role="region"
+            tabindex="0"
             aria-roledescription="カルーセル"
             aria-label="{{ $page.Title }}の画像"
         >
             <div
-                class="relative w-full overflow-hidden rounded-t-xl bg-gray-50"
+                class="relative w-full touch-pan-y overflow-hidden rounded-t-xl bg-gray-50"
                 style="aspect-ratio: {{ $ratio }};"
             >
                 <div
-                    class="flex h-full transition-transform duration-300 ease-out motion-reduce:transition-none"
+                    class="flex h-full touch-pan-y cursor-grab select-none transition-transform duration-300 ease-out active:cursor-grabbing motion-reduce:transition-none"
                     data-slider-track
                 >
                     {{- range $i, $image := $images -}}

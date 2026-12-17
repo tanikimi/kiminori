@@ -16,14 +16,20 @@
             class="px-8"
         {{ end }}
     >
-        <div class="flex min-h-dvh flex-col">
-            <header>
+        <div class="flex min-h-dvh flex-col items-center">
+            <header
+                class="fixed top-0 left-0 z-50 w-full bg-white/50 drop-shadow-sm drop-shadow-gray-100 backdrop-blur-md sm:top-6 sm:left-1/2 sm:w-fit sm:-translate-x-1/2 sm:rounded-full sm:border sm:border-gray-100"
+            >
                 {{ partial "header.html" . }}
             </header>
-            <main>
+            <main class="w-full">
                 {{ block "main" . }}{{ end }}
             </main>
-            <footer class="mt-auto">
+            {{ if and (eq .Section "projects") (eq .Kind "page") }}
+                <footer class="mt-auto w-full max-w-2xl mx-8">
+            {{ else }}
+                <footer class="mt-auto w-full max-w-2xl">
+            {{ end }}
                 {{ partial "footer.html" . }}
             </footer>
         </div>
