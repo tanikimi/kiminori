@@ -3,7 +3,7 @@
 
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
 
-{{ if or (and (eq .Section "projects") (eq .Kind "page")) (and (eq .Section "writing") (eq .Kind "page")) (eq .RelPermalink "/clips/") }}
+{{ if or (.IsHome) (and (eq .Section "projects") (eq .Kind "page")) (and (eq .Section "writing") (eq .Kind "page")) (eq .RelPermalink "/clips/") }}
     <link
         rel="stylesheet"
         href="https://cdn.jsdelivr.net/npm/gen-interface-jp@0.6.2/cdn/300.css"

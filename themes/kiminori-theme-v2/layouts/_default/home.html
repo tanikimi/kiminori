@@ -153,35 +153,64 @@
                 </svg>
             </a>
         </div>
-        <div class="grid w-full max-w-2xl grid-cols-1 gap-x-8 gap-y-12">
-            {{ range first 4 (where site.RegularPages "Section" "projects") }}
+        <div class="grid w-full max-w-2xl grid-cols-1 gap-12">
+            {{ range first 3 (where site.RegularPages "Section" "projects") }}
                 {{ $thumbnail := (.Resources.GetMatch "img/thumbnail.png").Process "webp" }}
                 {{ $icon := (.Resources.GetMatch "img/icon.png").Process "webp" }}
                 <article>
-                    <a
-                        class="group block cursor-pointer"
-                        href="{{ .RelPermalink }}"
-                    >
-                        <div>
-                            <div
-                                class="aspect-video w-full overflow-hidden rounded-2xl bg-gray-100"
-                            ></div>
-                            <div
-                                class="aspect-video w-full overflow-hidden rounded-2xl bg-gray-100"
-                            ></div>
-                            <div
-                                class="aspect-video w-full overflow-hidden rounded-2xl bg-gray-100"
-                            ></div>
+                    <a class="block" href="{{ .RelPermalink }}">
+                        <div
+                            class="aspect-video w-full overflow-hidden rounded-2xl bg-gray-100"
+                        >
+                            <img
+                                src="{{ $thumbnail.RelPermalink }}"
+                                class="mx-auto h-full"
+                            />
                         </div>
-
-                        <div class="mx-2 mt-6 flex items-center gap-2.5">
+                        <div class="mx-1 mt-6 flex items-center gap-2.5">
                             <img src="{{ $icon.RelPermalink }}" class="h-5" />
                             <h2>{{ .Title }}</h2>
                         </div>
-                        <p class="mx-2 mt-4 text-xs text-gray-400">
+                        <p class="mx-1 mt-4 text-xs font-light">
                             {{ .Params.description }}
                         </p>
                     </a>
+                    <div class="mt-6 flex gap-4 px-0.5">
+                        <a
+                            class="flex cursor-pointer items-center justify-center gap-1 rounded-full bg-black py-1.5 pr-2 pl-3 text-white"
+                            href="{{ .RelPermalink }}"
+                        >
+                            <span class="text-xs">View More</span>
+                            <svg
+                                xmlns="http://www.w3.org/2000/svg"
+                                viewBox="0 0 24 24"
+                                fill="currentColor"
+                                class="size-3"
+                            >
+                                <path
+                                    d="M16.1716 10.9999L10.8076 5.63589L12.2218 4.22168L20 11.9999L12.2218 19.778L10.8076 18.3638L16.1716 12.9999H4V10.9999H16.1716Z"
+                                ></path>
+                            </svg>
+                        </a>
+                        {{ if .Params.special }}
+                            <a
+                                class="flex cursor-pointer items-center justify-center gap-1 rounded-full border border-gray-200 py-1.5 pr-2 pl-3 hover:bg-gray-50"
+                                href="{{ .Params.special }}"
+                            >
+                                <span class="text-xs">Special Page</span>
+                                <svg
+                                    class="size-3"
+                                    xmlns="http://www.w3.org/2000/svg"
+                                    viewBox="0 0 24 24"
+                                    fill="currentColor"
+                                >
+                                    <path
+                                        d="M16.0037 9.41421L7.39712 18.0208L5.98291 16.6066L14.5895 8H7.00373V6H18.0037V17H16.0037V9.41421Z"
+                                    ></path>
+                                </svg>
+                            </a>
+                        {{ end }}
+                    </div>
                 </article>
             {{ end }}
         </div>
